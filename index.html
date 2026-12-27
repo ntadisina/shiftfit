@@ -1352,9 +1352,15 @@
       done_lbl: "done",
       today_tag: "Today",
       form_video_btn: "▶ Form & Video",
-      watch_video: "Tap to Play Form Video",
-      open_youtube: "Open in YouTube ↗",
-      more_videos: "More Demos",
+      watch_video: "Tap to Open in YouTube App",
+      watch_video_inline: "Tap to Play Inline Video",
+      open_youtube: "▶ YouTube App (No Ads)",
+      play_inline_btn: "Play Inline",
+      more_videos: "More",
+      video_mode_lbl: "Workout Video Playback",
+      video_mode_app: "YouTube App (Premium · No Ads)",
+      video_mode_inline: "Inline Player",
+      video_premium_tip: "YouTube Premium? Opening in the YouTube app uses your signed-in account with zero ads + iPhone Picture-in-Picture (iOS blocks logins inside embedded frames).",
       offline_video_note: "Offline — written form steps & safety cues work anytime.",
       target_muscles: "Target Muscles",
       form_steps_lbl: "Proper Form Steps",
@@ -1451,9 +1457,15 @@
       done_lbl: "పూర్తి",
       today_tag: "ఈరోజు",
       form_video_btn: "▶ ఫామ్ & వీడియో",
-      watch_video: "ఫామ్ వీడియో చూడండి",
-      open_youtube: "YouTube లో తెరువు ↗",
-      more_videos: "మరిన్ని వీడియోలు",
+      watch_video: "YouTube యాప్‌లో వీడియో చూడండి",
+      watch_video_inline: "ఇక్కడే వీడియో ప్లే చేయండి",
+      open_youtube: "▶ YouTube యాప్ (యాడ్స్ లేవు)",
+      play_inline_btn: "ఇక్కడే ప్లే",
+      more_videos: "మరిన్ని",
+      video_mode_lbl: "వర్కౌట్ వీడియో ప్లేబ్యాక్",
+      video_mode_app: "YouTube యాప్ (Premium · యాడ్స్ లేవు)",
+      video_mode_inline: "ఇన్‌లైన్ ప్లేయర్",
+      video_premium_tip: "YouTube Premium ఉందా? YouTube యాప్‌లో తెరిస్తే మీ లాగిన్ అకౌంట్‌తో యాడ్స్ లేకుండా + Picture-in-Picture లో ప్లే అవుతుంది (iOS ఎంబెడ్ వీడియోలో లాగిన్ బ్లాక్ చేస్తుంది).",
       offline_video_note: "ఆఫ్‌లైన్ — కింది ఫామ్ స్టెప్స్ ఎప్పుడైనా పనిచేస్తాయి.",
       target_muscles: "లక్ష్య కండరాలు",
       form_steps_lbl: "సరైన పద్ధతి",
@@ -2104,6 +2116,7 @@
     setsDone: todaySnap.setsDone ? { ...todaySnap.setsDone } : {},
     weights: saved.weights || {},
     autoRestSec: typeof saved.autoRestSec === "number" ? saved.autoRestSec : 60,
+    videoMode: saved.videoMode === "inline" ? "inline" : "app",
     logs: Array.isArray(saved.logs) ? saved.logs.filter(x => x && x.date && x.weight) : [],
     dayStatus: saved.dayStatus && typeof saved.dayStatus === "object" ? saved.dayStatus : {},
     dailyData: initialDaily
@@ -2921,6 +2934,31 @@
     `;
   }
 
+  function openYouTubeApp(vid) {
+    const webUrl = `https://www.youtube.com/watch?v=${vid}`;
+    const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== "undefined" && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      let handoffDone = false;
+      const cancelFallback = () => {
+        handoffDone = true;
+        document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("pagehide", cancelFallback);
+      };
+      const onVis = () => { if (document.hidden) cancelFallback(); };
+      document.addEventListener("visibilitychange", onVis);
+      window.addEventListener("pagehide", cancelFallback);
+      window.location.href = `youtube://www.youtube.com/watch?v=${vid}`;
+      setTimeout(() => {
+        document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("pagehide", cancelFallback);
+        if (!handoffDone && !document.hidden) window.open(webUrl, "_blank", "noopener,noreferrer");
+      }, 1100);
+    } else {
+      window.open(webUrl, "_blank", "noopener,noreferrer");
+    }
+  }
+
   function openExerciseGuide(exId, useAltVideo) {
     const g = EXERCISE_GUIDES[exId];
     if (!g) return;
@@ -2932,9 +2970,9 @@
     });
     const activeVid = (useAltVideo && g.altVid) ? g.altVid : g.vid;
     const activeChan = (useAltVideo && g.altChannel) ? g.altChannel : g.channel;
-    const ytWatch = `https://www.youtube.com/watch?v=${activeVid}`;
     const ytSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(g.query)}`;
     const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+    const preferApp = state.videoMode !== "inline";
 
     document.getElementById("guide-title").textContent = exObj ? L(exObj.name) : exId;
     document.getElementById("guide-sub").textContent = exObj ? `${exObj.sets} × ${exObj.reps}` : "";
@@ -2947,13 +2985,13 @@
         </div>` : ""}
 
       <div class="video-box" id="guide-video-box">
-        <button type="button" id="btn-play-embed" class="video-facade" aria-label="${escapeHtml(t("watch_video"))}">
+        <button type="button" id="btn-play-embed" class="video-facade" aria-label="${escapeHtml(preferApp ? t("watch_video") : t("watch_video_inline"))}">
           <img src="https://i.ytimg.com/vi/${activeVid}/hqdefault.jpg" alt="" loading="lazy">
           <div class="play-overlay">
             <span class="play-circle">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><polygon points="8 5 19 12 8 19 8 5"/></svg>
             </span>
-            <span class="text-xs font-extrabold">${t("watch_video")}</span>
+            <span class="text-xs font-extrabold">${preferApp ? t("watch_video") : t("watch_video_inline")}</span>
           </div>
           <span class="video-channel">${escapeHtml(activeChan)}</span>
         </button>
@@ -2961,10 +2999,12 @@
 
       ${isOffline ? `<p class="text-2xs muted" style="margin:-4px 0 0;">📡 ${t("offline_video_note")}</p>` : ""}
 
-      <div style="display:flex;gap:8px;">
-        <a href="${ytWatch}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-primary flex-1" style="text-decoration:none;">${t("open_youtube")}</a>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" id="btn-open-yt-app" class="btn-soft btn-primary flex-1">${t("open_youtube")}</button>
+        <button type="button" id="btn-play-inline-now" class="btn-soft btn-outline">${t("play_inline_btn")}</button>
         <a href="${ytSearch}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-outline" style="text-decoration:none;">${t("more_videos")}</a>
       </div>
+      <p class="text-2xs muted" style="margin:-6px 0 0;line-height:1.4;">${t("video_premium_tip")}</p>
 
       <div>
         <p class="section-eyebrow" style="margin-bottom:6px;">${t("target_muscles")}</p>
@@ -2993,15 +3033,19 @@
       </div>
     `;
 
+    const loadInline = () => {
+      const box = document.getElementById("guide-video-box");
+      if (box) {
+        box.innerHTML = `<iframe src="https://www.youtube.com/embed/${activeVid}?autoplay=1&rel=0&playsinline=1" title="${escapeHtml(exObj ? L(exObj.name) : "Form video")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      }
+    };
+
     const playBtn = document.getElementById("btn-play-embed");
-    if (playBtn) {
-      playBtn.addEventListener("click", () => {
-        const box = document.getElementById("guide-video-box");
-        if (box) {
-          box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${activeVid}?autoplay=1&rel=0&playsinline=1" title="${escapeHtml(exObj ? L(exObj.name) : "Form video")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-        }
-      });
-    }
+    if (playBtn) playBtn.addEventListener("click", () => { if (preferApp) openYouTubeApp(activeVid); else loadInline(); });
+    const ytAppBtn = document.getElementById("btn-open-yt-app");
+    if (ytAppBtn) ytAppBtn.addEventListener("click", () => openYouTubeApp(activeVid));
+    const inlineNowBtn = document.getElementById("btn-play-inline-now");
+    if (inlineNowBtn) inlineNowBtn.addEventListener("click", loadInline);
 
     const pBtn = document.getElementById("btn-vid-primary");
     if (pBtn) pBtn.addEventListener("click", () => openExerciseGuide(exId, false));
@@ -3224,6 +3268,14 @@
           <button type="button" data-cutoff="0" class="preset-chip flex-1 ${state.shiftCutoffHour === 0 ? "active" : ""}" style="padding:8px 10px;">${t("reset_midnight")}</button>
         </div>
       </div>
+      <div class="card-soft">
+        <p class="card-title" style="font-size:13px;margin-bottom:8px;">▶ ${t("video_mode_lbl")}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" data-vmode="app" class="preset-chip flex-1 ${state.videoMode !== "inline" ? "active" : ""}" style="padding:8px 10px;">${t("video_mode_app")}</button>
+          <button type="button" data-vmode="inline" class="preset-chip flex-1 ${state.videoMode === "inline" ? "active" : ""}" style="padding:8px 10px;">${t("video_mode_inline")}</button>
+        </div>
+        <p class="text-2xs ink-2" style="margin:6px 0 0;line-height:1.4;">${t("video_premium_tip")}</p>
+      </div>
       ${!isStandalone ? `
         <div class="card-soft">
           <p class="card-title" style="font-size:13px;margin-bottom:4px;">📱 ${t("install_title")}</p>
@@ -3243,6 +3295,15 @@
         saveState();
         renderSettingsModal();
         render();
+        showToast(t("saved_toast"));
+      });
+    });
+
+    document.querySelectorAll("[data-vmode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.videoMode = btn.dataset.vmode === "inline" ? "inline" : "app";
+        saveState();
+        renderSettingsModal();
         showToast(t("saved_toast"));
       });
     });
@@ -3747,7 +3808,7 @@
       try {
         const parsed = JSON.parse(String(reader.result));
         if (parsed && typeof parsed === "object") {
-          ["lang", "dark", "shiftCutoffHour", "sunUseChicken", "postUseCurd", "groceryChecked", "customGroceries", "prepChecked", "weights", "autoRestSec", "logs", "dayStatus", "dailyData"].forEach(k => {
+          ["lang", "dark", "shiftCutoffHour", "videoMode", "sunUseChicken", "postUseCurd", "groceryChecked", "customGroceries", "prepChecked", "weights", "autoRestSec", "logs", "dayStatus", "dailyData"].forEach(k => {
             if (parsed[k] !== undefined) state[k] = parsed[k];
           });
           syncDeviceClock(false);
