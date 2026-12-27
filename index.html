@@ -976,36 +976,193 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* Native Settings Dialog */
+  /* Native Dialog Sheet */
   dialog.sheet {
-    width: min(92vw, 440px);
+    width: min(94vw, 480px);
+    max-height: 86dvh;
     border: 1px solid var(--border);
     border-radius: 22px;
     padding: 0;
     background: var(--card);
     color: var(--ink);
     box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  dialog.sheet[open] {
+    display: flex;
+    flex-direction: column;
   }
 
   dialog.sheet::backdrop {
-    background: rgba(15, 23, 42, 0.5);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
 
   .sheet-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 16px;
+    gap: 10px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
   }
 
   .sheet-body {
     padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 13px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Video Player & Exercise Form Guide */
+  .video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0F172A;
+    border: 1px solid var(--border);
+  }
+
+  .video-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .video-facade {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: #0F172A;
+  }
+
+  .video-facade img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    transition: opacity 0.2s ease, transform 0.25s ease;
+  }
+
+  .video-facade:active img { transform: scale(1.03); }
+
+  .play-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #FFFFFF;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .play-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: rgba(5, 150, 105, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  }
+
+  .video-channel {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    z-index: 2;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.76);
+    color: #F8FAFC;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .muscle-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .warn-box {
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(217, 119, 6, 0.26);
+  }
+
+  .guide-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--blue-soft);
+    color: var(--blue);
+    transition: transform 0.12s ease;
+  }
+
+  .guide-btn:active { transform: scale(0.95); }
+
+  .cue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 11px;
+  }
+
+  .cue-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .cue-btn.primary {
+    background: #FFFFFF;
+    color: #047857;
+    border-color: #FFFFFF;
+  }
+
+  .cue-btn:active { transform: scale(0.95); }
+
+  .remaining-strip {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
   }
 
   .rule-list {
@@ -1079,6 +1236,18 @@
       <button type="button" id="settings-close" class="icon-btn" aria-label="Close settings">✕</button>
     </div>
     <div id="settings-body" class="sheet-body"></div>
+  </dialog>
+
+  <!-- Exercise Form & Video Guide Dialog -->
+  <dialog id="guide-dialog" class="sheet" aria-labelledby="guide-title">
+    <div class="sheet-head">
+      <div style="min-width:0;">
+        <h2 id="guide-title" class="card-title truncate">Exercise Guide</h2>
+        <p id="guide-sub" class="text-2xs muted" style="margin:2px 0 0;"></p>
+      </div>
+      <button type="button" id="guide-close" class="icon-btn" aria-label="Close exercise guide">✕</button>
+    </div>
+    <div id="guide-body" class="sheet-body"></div>
   </dialog>
   <input type="file" id="import-file" accept="application/json" hidden>
 
@@ -1181,7 +1350,37 @@
       wk_rest_lbl: "Recovery", wk_rest_sub: "Sun",
       ingredients_lbl: "Ingredients:",
       done_lbl: "done",
-      today_tag: "Today"
+      today_tag: "Today",
+      form_video_btn: "▶ Form & Video",
+      watch_video: "Tap to Play Form Video",
+      open_youtube: "Open in YouTube ↗",
+      more_videos: "More Demos",
+      offline_video_note: "Offline — written form steps & safety cues work anytime.",
+      target_muscles: "Target Muscles",
+      form_steps_lbl: "Proper Form Steps",
+      breathing_lbl: "Breathing Cue",
+      avoid_lbl: "Avoid These Mistakes",
+      warmup_title: "5-Min Pre-Lift Warm-Up",
+      sessions_week: "this week",
+      mark_eaten_btn: "✓ Mark Eaten",
+      start_workout_btn: "Start Workout →",
+      remaining_left: "left",
+      over_target: "over",
+      goal_hit: "Goal hit!",
+      extra_snack_btn: "+ Extra",
+      extra_label: "Extra logged today",
+      extra_kcal_ph: "Extra kcal",
+      extra_prot_ph: "Prot (g)",
+      eaten_pill: "✓ Eaten",
+      copy_list_btn: "📋 Copy List",
+      copied_toast: "Grocery list copied!",
+      all_bought_toast: "All items already checked!",
+      batch_1x: "1× Single",
+      batch_2x: "2× Batch (Lunch + Dinner)",
+      used_today: "Today",
+      start_timer_toast: "Timer started",
+      switch_plank: "Plank Video",
+      switch_deadbug: "Dead Bug Video"
     },
     te: {
       subtitle: "1,950 kcal · ఉదయం 9:30–రాత్రి 1:30",
@@ -1250,7 +1449,37 @@
       wk_rest_lbl: "రికవరీ", wk_rest_sub: "ఆది",
       ingredients_lbl: "కావాల్సినవి:",
       done_lbl: "పూర్తి",
-      today_tag: "ఈరోజు"
+      today_tag: "ఈరోజు",
+      form_video_btn: "▶ ఫామ్ & వీడియో",
+      watch_video: "ఫామ్ వీడియో చూడండి",
+      open_youtube: "YouTube లో తెరువు ↗",
+      more_videos: "మరిన్ని వీడియోలు",
+      offline_video_note: "ఆఫ్‌లైన్ — కింది ఫామ్ స్టెప్స్ ఎప్పుడైనా పనిచేస్తాయి.",
+      target_muscles: "లక్ష్య కండరాలు",
+      form_steps_lbl: "సరైన పద్ధతి",
+      breathing_lbl: "శ్వాస పద్ధతి",
+      avoid_lbl: "ఈ తప్పులు చేయవద్దు",
+      warmup_title: "5 నిమిషాల వార్మప్",
+      sessions_week: "ఈ వారం",
+      mark_eaten_btn: "✓ తిన్నాను",
+      start_workout_btn: "వర్కౌట్ మొదలు →",
+      remaining_left: "మిగిలింది",
+      over_target: "ఎక్కువ",
+      goal_hit: "లక్ష్యం పూర్తి!",
+      extra_snack_btn: "+ అదనపు",
+      extra_label: "ఈరోజు అదనంగా",
+      extra_kcal_ph: "అదనపు kcal",
+      extra_prot_ph: "ప్రోటీన్ (g)",
+      eaten_pill: "✓ తిన్నాను",
+      copy_list_btn: "📋 లిస్ట్ కాపీ",
+      copied_toast: "సరుకుల జాబితా కాపీ అయింది!",
+      all_bought_toast: "అన్నీ ఇప్పటికే టిక్ చేశారు!",
+      batch_1x: "1× ఒక పూట",
+      batch_2x: "2× రెండు పూటలు",
+      used_today: "ఈరోజు",
+      start_timer_toast: "టైమర్ ప్రారంభమైంది",
+      switch_plank: "ప్లాంక్ వీడియో",
+      switch_deadbug: "డెడ్ బగ్ వీడియో"
     }
   };
 
@@ -1354,7 +1583,7 @@
         { id: "a4", name: { en: "Barbell Bicep Curls", te: "బార్‌బెల్ బైసెప్ కర్ల్స్" }, sets: 3, reps: "12", defaultKg: "15 kg", numericKg: true },
         { id: "a5", name: { en: "Bench Tricep Dips", te: "బెంచ్ ట్రైసెప్ డిప్స్" }, sets: 3, reps: "12", defaultKg: "BW" },
         { id: "a6", name: { en: "Bench Leg Raises / Knee Tucks", te: "బెంచ్ లెగ్ రైజెస్ / నీ టక్స్" }, sets: 3, reps: "12–15", defaultKg: "BW" },
-        { id: "a7", name: { en: "Treadmill Finisher (6–8% incline)", te: "ట్రెడ్‌మిల్ ఫినిషర్ (6–8% ఇంక్లైన్)" }, sets: 1, reps: "15 min", defaultKg: "4.8 km/h" }
+        { id: "a7", name: { en: "Treadmill Finisher (6–8% incline)", te: "ట్రెడ్‌మిల్ ఫినిషర్ (6–8% ఇంక్లైన్)" }, sets: 1, reps: "15 min", defaultKg: "4.8 km/h", timerSec: 900, timerLabel: "15m" }
       ]
     },
     B: {
@@ -1365,27 +1594,277 @@
         { id: "b2", name: { en: "Barbell Romanian Deadlifts (RDLs)", te: "బార్‌బెల్ రొమేనియన్ డెడ్‌లిఫ్ట్స్" }, sets: 4, reps: "10–12", defaultKg: "30 kg", numericKg: true },
         { id: "b3", name: { en: "Bulgarian Split Squats (on bench)", te: "బల్గేరియన్ స్ప్లిట్ స్క్వాట్స్ (బెంచ్)" }, sets: 3, reps: "10 / leg", defaultKg: "BW" },
         { id: "b4", name: { en: "Barbell Hip Thrusts (on bench)", te: "బార్‌బెల్ హిప్ థ్రస్ట్స్ (బెంచ్)" }, sets: 3, reps: "12–15", defaultKg: "25 kg", numericKg: true },
-        { id: "b5", name: { en: "Forearm Plank", te: "ఫోర్‌ఆర్మ్ ప్లాంక్" }, sets: 3, reps: "45–60s", defaultKg: "BW" },
-        { id: "b6", name: { en: "Treadmill Finisher (6–8% incline)", te: "ట్రెడ్‌మిల్ ఫినిషర్ (6–8% ఇంక్లైన్)" }, sets: 1, reps: "15 min", defaultKg: "4.8 km/h" }
+        { id: "b5", name: { en: "Forearm Plank", te: "ఫోర్‌ఆర్మ్ ప్లాంక్" }, sets: 3, reps: "45–60s", defaultKg: "BW", timerSec: 60, timerLabel: "60s" },
+        { id: "b6", name: { en: "Treadmill Finisher (6–8% incline)", te: "ట్రెడ్‌మిల్ ఫినిషర్ (6–8% ఇంక్లైన్)" }, sets: 1, reps: "15 min", defaultKg: "4.8 km/h", timerSec: 900, timerLabel: "15m" }
       ]
     },
     cardio: {
       title: { en: "Incline Treadmill Fat-Burn", te: "ట్రెడ్‌మిల్ ఇంక్లైన్ ఫ్యాట్-బర్న్" },
       meta: { en: "40 min · Tue / Thu / Sat · Hands off handrails", te: "40 నిమిషాలు · మంగళ / గురు / శని · హ్యాండిల్స్ పట్టుకోకుండా నడవండి" },
       exercises: [
-        { id: "c1", name: { en: "Flat Warm-Up Walk (0–2% incline)", te: "వార్మప్ వాక్ (0–2% ఇంక్లైన్)" }, sets: 1, reps: "5 min", defaultKg: "4.2 km/h" },
-        { id: "c2", name: { en: "Steady Incline Walk (8–12% incline)", te: "ఇంక్లైన్ వాక్ (8–12% ఇంక్లైన్)" }, sets: 1, reps: "30 min", defaultKg: "4.8–5.5" },
-        { id: "c3", name: { en: "Flat Cool-Down Walk", te: "కూల్-డౌన్ వాక్" }, sets: 1, reps: "5 min", defaultKg: "3.8 km/h" },
-        { id: "c4", name: { en: "Optional Core: Plank + Dead Bugs", te: "కోర్: ప్లాంక్ + డెడ్ బగ్స్" }, sets: 3, reps: "45s / 12", defaultKg: "BW" }
+        { id: "c1", name: { en: "Flat Warm-Up Walk (0–2% incline)", te: "వార్మప్ వాక్ (0–2% ఇంక్లైన్)" }, sets: 1, reps: "5 min", defaultKg: "4.2 km/h", timerSec: 300, timerLabel: "5m" },
+        { id: "c2", name: { en: "Steady Incline Walk (8–12% incline)", te: "ఇంక్లైన్ వాక్ (8–12% ఇంక్లైన్)" }, sets: 1, reps: "30 min", defaultKg: "4.8–5.5", timerSec: 1800, timerLabel: "30m" },
+        { id: "c3", name: { en: "Flat Cool-Down Walk", te: "కూల్-డౌన్ వాక్" }, sets: 1, reps: "5 min", defaultKg: "3.8 km/h", timerSec: 300, timerLabel: "5m" },
+        { id: "c4", name: { en: "Optional Core: Plank + Dead Bugs", te: "కోర్: ప్లాంక్ + డెడ్ బగ్స్" }, sets: 3, reps: "45s / 12", defaultKg: "BW", timerSec: 45, timerLabel: "45s" }
       ]
     },
     rest: {
       title: { en: "Sunday Active Recovery", te: "ఆదివారం యాక్టివ్ రికవరీ" },
       meta: { en: "25 min easy walk + 60 min Sunday meal prep", te: "25 నిమిషాల నడక + 60 నిమిషాల ఆదివారం మీల్ ప్రెప్" },
       exercises: [
-        { id: "r_1", name: { en: "Easy Flat Walk (Treadmill or Outdoors)", te: "సాధారణ నడక (ట్రెడ్‌మిల్ లేదా బయట)" }, sets: 1, reps: "25 min", defaultKg: "4.2 km/h" },
-        { id: "r_2", name: { en: "Hip, Hamstring & Shoulder Mobility", te: "హిప్, హామ్‌స్ట్రింగ్ & షోల్డర్ స్ట్రెచింగ్" }, sets: 1, reps: "10 min", defaultKg: "BW" }
+        { id: "r_1", name: { en: "Easy Flat Walk (Treadmill or Outdoors)", te: "సాధారణ నడక (ట్రెడ్‌మిల్ లేదా బయట)" }, sets: 1, reps: "25 min", defaultKg: "4.2 km/h", timerSec: 1500, timerLabel: "25m" },
+        { id: "r_2", name: { en: "Hip, Hamstring & Shoulder Mobility", te: "హిప్, హామ్‌స్ట్రింగ్ & షోల్డర్ స్ట్రెచింగ్" }, sets: 1, reps: "10 min", defaultKg: "BW", timerSec: 600, timerLabel: "10m" }
       ]
+    }
+  };
+
+  const WARMUPS = {
+    A: {
+      en: ["Arm circles (forward & back) — 30 sec each", "Band/towel shoulder dislocates or wall slides — 12 reps", "Scapular push-ups (on bench) — 10 slow reps", "Empty bar / light weight Bench Press — 1 × 12 reps"],
+      te: ["చేతులు గుండ్రంగా తిప్పడం (ముందుకు & వెనక్కి) — 30 సెకన్లు", "భుజాల స్ట్రెచింగ్ / వాల్ స్లైడ్స్ — 12 సార్లు", "బెంచ్‌పై నెమ్మదిగా పుష్-అప్స్ — 10 సార్లు", "ఖాళీ బార్ లేదా తక్కువ బరువుతో బెంచ్ ప్రెస్ — 1 × 12"]
+    },
+    B: {
+      en: ["Easy treadmill walk — 2 min", "Leg swings (front-back & side-side) — 10 / leg", "Bodyweight squats (slow, full depth) — 12 reps", "Bodyweight hip hinges + glute bridges — 10 reps each"],
+      te: ["ట్రెడ్‌మిల్‌పై సాధారణ నడక — 2 నిమిషాలు", "కాళ్లు ముందుకు-వెనక్కి ఊపడం — కాలికి 10 సార్లు", "బరువు లేకుండా స్క్వాట్స్ (నెమ్మదిగా) — 12 సార్లు", "హిప్ హింజ్ + గ్లూట్ బ్రిడ్జ్ — 10 సార్లు"]
+    }
+  };
+
+  // Verified YouTube form tutorials (oEmbed & embed-checked) + offline EN/TE coaching cues
+  const EXERCISE_GUIDES = {
+    a1: {
+      vid: "vcBig73ojpE", channel: "Jeff Nippard", query: "barbell bench press proper form",
+      muscles: { en: ["Chest", "Front Shoulders", "Triceps"], te: ["ఛాతీ", "భుజాలు", "ట్రైసెప్స్"] },
+      steps: {
+        en: ["Lie flat with eyes under the bar, feet planted firmly on the floor, and pinch your shoulder blades together and down into the bench.", "Grip slightly wider than shoulder-width with straight wrists; lower the bar smoothly to mid/lower chest with elbows tucked ~45°.", "Pause lightly at chest without bouncing, then drive the bar up and slightly back over your shoulders."],
+        te: ["బెంచ్‌పై పడుకుని పాదాలు నేలపై గట్టిగా పెట్టి, భుజాలను వెనక్కి & కిందకి లాక్ చేయండి.", "భుజాల కంటే కొంచెం వెడల్పుగా బార్ పట్టుకుని, మోచేతులను ~45° కోణంలో ఉంచి బార్‌ను నెమ్మదిగా ఛాతీ మధ్యభాగానికి దించండి.", "ఛాతీపై బౌన్స్ చేయకుండా నియంత్రణతో పైకి నెట్టండి."]
+      },
+      breath: { en: "Deep inhale & brace at top → hold while lowering → exhale as you press past the sticking point.", te: "పైన లోతుగా గాలి పీల్చి కోర్ బిగించండి → కిందకి దించి → పైకి నెట్టేటప్పుడు గాలి వదలండి." },
+      avoid: {
+        en: ["Flaring elbows straight out to 90° (strains shoulders).", "Bouncing the bar off your chest or lifting hips off the bench."],
+        te: ["మోచేతులను 90° బయటకు చాపకండి (భుజాలకు నొప్పి వస్తుంది).", "బార్‌ను ఛాతీపై బౌన్స్ చేయకండి లేదా నడుము బెంచ్ నుండి పైకి ఎత్తకండి."]
+      }
+    },
+    a2: {
+      vid: "6FZHJGzMFEc", channel: "Renaissance Periodization", query: "bent over barbell row proper form",
+      muscles: { en: ["Upper Back", "Lats", "Rear Delts", "Biceps"], te: ["వీపు", "ల్యాట్స్", "బైసెప్స్"] },
+      steps: {
+        en: ["Stand hip-width apart with an overhand grip just outside your knees. Push hips back and hinge torso to ~45° with a completely flat back.", "Pull the bar smoothly toward your lower chest / upper belly by driving your elbows back.", "Squeeze your shoulder blades together for 1 second at the top, then lower slowly under full control."],
+        te: ["పాదాలు నడుము వెడల్పుగా పెట్టి, వీపు పూర్తిగా నిటారుగా ఉంచి సుమారు 45° ముందుకు వంగండి.", "మోచేతులను వెనక్కి లాగుతూ బార్‌ను పొట్ట పైభాగానికి / ఛాతీ కిందకి లాగండి.", "పైన 1 సెకను వీపు కండరాలను బిగించి, నెమ్మదిగా కిందకి దించండి."]
+      },
+      breath: { en: "Brace core before pulling → exhale as you row to your torso → inhale on the way down.", te: "లాగే ముందు కోర్ బిగించండి → బార్ లాగేటప్పుడు గాలి వదలండి → దించేటప్పుడు పీల్చండి." },
+      avoid: {
+        en: ["Rounding your lower back.", "Jerking your torso upright using momentum instead of back muscles."],
+        te: ["నడుము కింది భాగాన్ని వంచకండి.", "ఊపుతో శరీరాన్ని పైకి ఎగరేస్తూ బార్ లాగకండి."]
+      }
+    },
+    a3: {
+      vid: "G2qpTG1Eh40", channel: "Renaissance Periodization", query: "standing barbell overhead press form",
+      muscles: { en: ["Shoulders", "Triceps", "Core"], te: ["భుజాలు", "ట్రైసెప్స్", "కోర్"] },
+      steps: {
+        en: ["Hold bar at collarbone height just outside shoulder width, forearms vertical, elbows slightly in front of the bar.", "Squeeze glutes and brace abs hard, move your chin slightly back, and press the bar straight overhead.", "Push your head gently through once the bar clears your forehead so bar stacks over mid-foot, then lower smoothly to collarbone."],
+        te: ["బార్‌ను భుజాల వెడల్పు కంటే కొంచెం ఎక్కువగా పట్టుకుని కాలర్‌బోన్ వద్ద ఉంచండి, మోచేతులు కొద్దిగా ముందువైపు ఉండాలి.", "గ్లూట్స్ & పొట్ట గట్టిగా బిగించి, గడ్డం కొంచెం వెనక్కి జరిపి బార్‌ను నిటారుగా తలపైకి నెట్టండి.", "నెమ్మదిగా తిరిగి కాలర్‌బోన్ వరకు దించండి."]
+      },
+      breath: { en: "Inhale & brace core at collarbone → press up → exhale at lockout.", te: "కింద గాలి పీల్చి కోర్ బిగించండి → పైకి నెట్టి పైన గాలి వదలండి." },
+      avoid: {
+        en: ["Leaning backward and arching the lower back (squeeze glutes to prevent this).", "Letting wrists bend far backward."],
+        te: ["వెనక్కి వంగి నడుము విల్లులా వంచకండి (గ్లూట్స్ బిగించండి).", "మణికట్లు వెనక్కి వంగకుండా నిటారుగా ఉంచండి."]
+      }
+    },
+    a4: {
+      vid: "QZEqB6wUPxQ", channel: "ScottHermanFitness", query: "barbell bicep curl proper form",
+      muscles: { en: ["Biceps", "Forearms"], te: ["బైసెప్స్", "ముంజేతులు"] },
+      steps: {
+        en: ["Stand tall with feet shoulder-width apart, underhand grip shoulder-width, elbows pinned beside your ribs.", "Curl the bar smoothly up toward your chest without letting elbows drift far forward.", "Squeeze biceps at the top for 1 second, then take 2–3 seconds to lower all the way down."],
+        te: ["నిటారుగా నిలబడి, అరచేతులు పైకి ఉండేలా బార్ పట్టుకుని మోచేతులను పక్కటెముకల వద్ద స్థిరంగా ఉంచండి.", "మోచేతులు ముందుకు కదలకుండా బార్‌ను ఛాతీ వైపు పైకి ఎత్తండి.", "పైన 1 సెకను బైసెప్స్ బిగించి, 2–3 సెకన్లు నెమ్మదిగా పూర్తిగా కిందకి దించండి."]
+      },
+      breath: { en: "Exhale while curling up → inhale slowly while lowering.", te: "పైకి ఎత్తేటప్పుడు గాలి వదలండి → నెమ్మదిగా దించేటప్పుడు పీల్చండి." },
+      avoid: {
+        en: ["Swinging hips or leaning back to heave the bar up.", "Cutting the bottom half of the rep short."],
+        te: ["నడుము ఊపుతూ బరువు ఎత్తకండి.", "కిందకి సగం మాత్రమే దించకుండా చేతులు పూర్తిగా చాపండి."]
+      }
+    },
+    a5: {
+      vid: "WVeZDBhZwLA", channel: "NASM", query: "bench tricep dips proper form",
+      muscles: { en: ["Triceps", "Front Shoulders", "Chest"], te: ["ట్రైసెప్స్", "భుజాలు"] },
+      steps: {
+        en: ["Place hands shoulder-width on the bench edge beside your hips, slide hips just off the bench (bent knees = easier, straight legs = harder).", "Keep chest proud and shoulders pulled down away from ears; keep your back gliding close to the bench.", "Bend elbows straight back until upper arms are parallel to the floor (~90°), then press up strongly through your palms."],
+        te: ["బెంచ్ అంచుపై భుజాల వెడల్పుగా చేతులు పెట్టి నడుమును బెంచ్‌కు దగ్గరగా కిందకి జారండి (మోకాళ్లు వంచితే సులభం).", "భుజాలను చెవుల నుండి కిందకు దించి, వీపు బెంచ్‌కు దగ్గరగా ఉంచండి.", "మోచేతులను 90° వరకు వెనక్కి వంచి కిందకి దిగి, అరచేతులతో బలంగా పైకి లేవండి."]
+      },
+      breath: { en: "Inhale on the way down → exhale as you press up.", te: "కిందకి దిగేటప్పుడు గాలి పీల్చండి → పైకి లేచేటప్పుడు వదలండి." },
+      avoid: {
+        en: ["Dropping too deep below 90° or letting shoulders roll forward.", "Drifting hips far away from the bench."],
+        te: ["90° కంటే మరీ కిందకు దిగకండి (భుజాలపై ఒత్తిడి పడుతుంది).", "నడుమును బెంచ్ నుండి దూరంగా జరపకండి."]
+      }
+    },
+    a6: {
+      vid: "2o1bwZT5nE0", channel: "Vivian Ngo", query: "lying bench leg raises proper form",
+      muscles: { en: ["Lower Abs", "Core", "Hip Flexors"], te: ["లోయర్ యాబ్స్", "కోర్"] },
+      steps: {
+        en: ["Lie flat on the bench with hips near the end; grip the bench edge firmly behind your head.", "Press your lower back flat into the bench (bend knees into Knee Tucks if straight legs make your back arch).", "Lift legs smoothly toward the ceiling, curl pelvis slightly at the top, then lower slowly without losing lower-back contact."],
+        te: ["బెంచ్‌పై పడుకుని తల వెనుక బెంచ్ అంచును గట్టిగా పట్టుకోండి.", "వీపు కింది భాగం బెంచ్‌కు అతుక్కునేలా కోర్ బిగించండి (కష్టమైతే మోకాళ్లు వంచి నీ-టక్స్ చేయండి).", "కాళ్లను నెమ్మదిగా పైకి ఎత్తి, నడుము పైకి లేవకుండా నియంత్రణతో కిందకి దించండి."]
+      },
+      breath: { en: "Exhale as you lift legs & curl pelvis → inhale slowly as you lower.", te: "కాళ్లు పైకి ఎత్తేటప్పుడు గాలి వదలండి → నెమ్మదిగా దించేటప్పుడు పీల్చండి." },
+      avoid: {
+        en: ["Letting your lower back arch off the bench at the bottom.", "Dropping legs fast using gravity."],
+        te: ["కిందకి దించేటప్పుడు నడుము కింద గ్యాప్ రానివ్వకండి.", "కాళ్లను వేగంగా కిందకు పడేయకండి."]
+      }
+    },
+    a7: {
+      vid: "Ii71nAaRc_8", channel: "Vivian Ngo", query: "incline treadmill walking proper form",
+      muscles: { en: ["Glutes", "Calves", "Heart / Fat-Burn"], te: ["గ్లూట్స్", "పిక్కలు", "ఫ్యాట్-బర్న్"] },
+      steps: {
+        en: ["Set 6–8% incline at 4.8 km/h for a brisk Zone-2 fat-burn finish after lifting.", "Keep hands completely OFF the handrails—swing arms naturally beside your ribs.", "Stand tall with a slight natural lean from the ankles (not hunched at the waist) and roll smoothly heel-to-toe."],
+        te: ["వర్కౌట్ తర్వాత 6–8% ఇంక్లైన్, 4.8 km/h స్పీడ్ పెట్టి 15 నిమిషాలు నడవండి.", "హ్యాండిల్స్ అసలు పట్టుకోకండి — చేతులను సహజంగా ఊపుతూ నడవండి.", "నడుము వంచకుండా నిటారుగా ఉండి మడమ నుండి వేళ్ల వరకు పాదం వేయండి."]
+      },
+      breath: { en: "Steady rhythmic nose-in / mouth-out breathing — you should be able to speak short sentences.", te: "నెమ్మదిగా, స్థిరంగా శ్వాస తీసుకోండి (మాట్లాడగలిగేంత వేగం సరిపోతుంది)." },
+      avoid: {
+        en: ["Holding onto the handrails (cuts calorie burn by 20–30%).", "Hunching shoulders forward over the console."],
+        te: ["హ్యాండిల్స్ పట్టుకోవద్దు (కేలరీల బర్న్ 20–30% తగ్గిపోతుంది).", "ముందుకు గూనిగా వంగి నడవకండి."]
+      }
+    },
+    b1: {
+      vid: "bEv6CCg2BC8", channel: "Jeff Nippard", query: "barbell squat proper form tutorial",
+      muscles: { en: ["Quads", "Glutes", "Core"], te: ["తొడలు (Quads)", "గ్లూట్స్", "కోర్"] },
+      steps: {
+        en: ["Rest the bar securely across your upper traps (not on your neck bone), feet shoulder-width, toes turned slightly out (15–30°).", "Take a deep belly breath, brace core, and sit down between your hips while knees track in line with your toes.", "Lower until thighs are at least parallel to the floor (keeping whole foot flat), then drive evenly through mid-foot back to standing."],
+        te: ["బార్‌ను మెడ ఎముకపై కాకుండా భుజాల పై కండరాలపై (upper traps) పెట్టి, పాదాలు భుజాల వెడల్పుగా ఉంచండి.", "లోతుగా గాలి పీల్చి కోర్ బిగించి, మోకాళ్లు కాలి వేళ్ల దిశలో వెళ్లేలా కిందకు కూర్చోండి.", "తొడలు నేలకు సమాంతరంగా వచ్చే వరకు దిగి, పాదం మధ్యభాగంతో బలంగా పైకి లేవండి."]
+      },
+      breath: { en: "Big breath into belly & brace before descending → hold through bottom → exhale near the top.", te: "కిందకి దిగే ముందు పొట్ట నిండా గాలి పీల్చి బిగించండి → పైకి లేచేటప్పుడు వదలండి." },
+      avoid: {
+        en: ["Knees caving inward or heels lifting off the floor.", "Rounding your lower back at the bottom — stop just before rounding."],
+        te: ["మోకాళ్లు లోపలికి వంగకూడదు, మడమలు నేలపై నుండి లేవకూడదు.", "నడుము కింది భాగం వంగేంత లోతుకు వెళ్లకండి."]
+      }
+    },
+    b2: {
+      vid: "_oyxCn2iSjU", channel: "Jeff Nippard", query: "barbell romanian deadlift RDL form",
+      muscles: { en: ["Hamstrings", "Glutes", "Lower Back"], te: ["హామ్‌స్ట్రింగ్స్", "గ్లూట్స్", "నడుము"] },
+      steps: {
+        en: ["Start standing tall holding the bar against your thighs, shoulder-width grip, knees unlocked with a fixed ~15° soft bend.", "Initiate by pushing your hips straight BACK (like closing a car door with your hips) while keeping chest proud and back flat.", "Slide the bar close along your thighs/shins until you feel a strong hamstring stretch (usually just below knees), then drive hips forward to stand."],
+        te: ["బార్‌ను తొడలకు ఆనించి నిలబడండి; మోకాళ్లను కొద్దిగా (~15°) వంచి అలాగే స్థిరంగా ఉంచండి.", "వీపు పూర్తిగా నిటారుగా ఉంచి నడుమును నేరుగా వెనక్కి నెట్టండి (వెనక గోడను తాకేలా).", "బార్ కాళ్లకు అతుక్కుని కిందకు వెళ్తూ మోకాళ్ల కిందకు వచ్చి తొడ వెనుక స్ట్రెచ్ అనిపించగానే నడుమును ముందుకు నెట్టి లేవండి."]
+      },
+      breath: { en: "Inhale & brace at top → keep core tight while hinging down → exhale as you drive hips forward.", te: "పైన గాలి పీల్చి కోర్ బిగించండి → కిందకు వంగి → పైకి లేచేటప్పుడు గాలి వదలండి." },
+      avoid: {
+        en: ["Letting the bar drift forward away from your legs.", "Bending knees more as you go down (turns it into a squat) or rounding your back."],
+        te: ["బార్ కాళ్లకు దూరంగా ముందుకు వెళ్లనివ్వకండి.", "వీపును వంచకండి లేదా స్క్వాట్‌లా మోకాళ్లు ఎక్కువ వంచకండి."]
+      }
+    },
+    b3: {
+      vid: "rah3eJCPXHA", channel: "MuscleWiki", query: "bulgarian split squat proper form",
+      muscles: { en: ["Quads", "Glutes", "Single-Leg Balance"], te: ["తొడలు", "గ్లూట్స్", "బ్యాలెన్స్"] },
+      steps: {
+        en: ["Stand ~2 feet in front of your bench facing away; rest the top laces (or ball) of your back foot lightly on the bench.", "Keep torso tall with a slight forward lean and weight mostly on your front mid-foot.", "Lower straight down until back knee hovers near the floor, then drive strongly through your front foot back up."],
+        te: ["బెంచ్‌కు సుమారు 2 అడుగుల ముందు నిలబడి, వెనక కాలిని బెంచ్‌పై తేలికగా ఉంచండి.", "శరీర బరువును ముందు కాలిపై ఉంచి, నడుము నిటారుగా ఉంచండి.", "వెనక మోకాలు నేలకు దగ్గరగా వచ్చే వరకు నేరుగా కిందకు దిగి, ముందు కాలితో బలంగా పైకి లేవండి."]
+      },
+      breath: { en: "Inhale smoothly lowering down → exhale driving up through your front leg.", te: "కిందకి దిగేటప్పుడు గాలి పీల్చండి → పైకి లేచేటప్పుడు వదలండి." },
+      avoid: {
+        en: ["Standing too close to the bench (crowds your front knee) or pushing off the back foot.", "Letting front knee cave inward."],
+        te: ["బెంచ్‌కు మరీ దగ్గరగా నిలబడకండి.", "ముందు మోకాలు లోపలికి వంగకుండా కాలి వేళ్ల దిశలో ఉంచండి."]
+      }
+    },
+    b4: {
+      vid: "eutQE64svRE", channel: "Ben Yanes", query: "barbell hip thrust proper form",
+      muscles: { en: ["Glutes", "Hamstrings", "Core"], te: ["గ్లూట్స్", "హామ్‌స్ట్రింగ్స్"] },
+      steps: {
+        en: ["Sit on the floor with your upper back (just below shoulder blades) against the bench and a folded towel/pad under the barbell across your hip crease.", "Plant feet flat so shins are vertical (90° knee bend) when hips rise to the top.", "Tuck your chin slightly (look forward, not at the ceiling), drive through heels, and squeeze glutes hard at the top into a straight shoulder-to-knee line."],
+        te: ["నేలపై కూర్చుని వీపు పైభాగాన్ని బెంచ్‌కు ఆనించి, నడుముపై టవల్/ప్యాడ్ వేసి బార్‌బెల్ ఉంచండి.", "పైకి లేచినప్పుడు మోకాళ్లు 90° కోణంలో ఉండేలా పాదాలను నేలపై గట్టిగా పెట్టండి.", "గడ్డం కొద్దిగా కిందకు ఉంచి (ముందుకు చూడండి), మడమలతో నెడుతూ పైకి లేచి గ్లూట్స్ గట్టిగా బిగించండి."]
+      },
+      breath: { en: "Inhale at bottom → brace & exhale forcefully as you lock out glutes at top.", te: "కింద గాలి పీల్చండి → పైకి నెట్టి గ్లూట్స్ బిగించేటప్పుడు గాలి వదలండి." },
+      avoid: {
+        en: ["Over-arching your lower back at the top instead of squeezing glutes.", "Throwing your head backward over the bench."],
+        te: ["పైన నడుమును అతిగా పైకి వంచకండి — గ్లూట్స్ మాత్రమే బిగించండి.", "తలను బెంచ్ వెనక్కి వదిలేయకండి."]
+      }
+    },
+    b5: {
+      vid: "A2b2EmIg0dA", channel: "E3 Rehab", query: "forearm plank proper form",
+      muscles: { en: ["Deep Core", "Abs", "Glutes"], te: ["కోర్", "యాబ్స్", "గ్లూట్స్"] },
+      steps: {
+        en: ["Stack elbows directly under shoulders with forearms parallel or hands gently clasped.", "Tuck your tailbone slightly, squeeze glutes and quads tight, and draw ribs down toward hips.", "Hold a rigid straight line from head to heels — stop the set if your lower back starts sagging."],
+        te: ["మోచేతులను సరిగ్గా భుజాల కింద నేలపై పెట్టి శరీరాన్ని పైకి ఎత్తండి.", "పొట్ట, గ్లూట్స్, తొడలు గట్టిగా బిగించి తల నుండి మడమల వరకు ఒకే సరళరేఖలా ఉంచండి.", "నడుము కిందకు జారకుండా 45–60 సెకన్లు స్థిరంగా నిలపండి."]
+      },
+      breath: { en: "Do NOT hold your breath — take steady, controlled breaths while keeping abs braced.", te: "శ్వాస ఆపకండి — పొట్ట బిగించి ఉంచుతూనే నెమ్మదిగా గాలి పీల్చి వదలండి." },
+      avoid: {
+        en: ["Letting hips sag toward the floor (causes lower-back pain).", "Piking hips high into a triangle."],
+        te: ["నడుము కిందకు జారనివ్వకండి (నడుము నొప్పి వస్తుంది).", "నడుమును మరీ పైకి ఎత్తకండి."]
+      }
+    },
+    b6: {
+      vid: "Ii71nAaRc_8", channel: "Vivian Ngo", query: "incline treadmill walking proper form",
+      muscles: { en: ["Glutes", "Calves", "Heart / Fat-Burn"], te: ["గ్లూట్స్", "పిక్కలు", "ఫ్యాట్-బర్న్"] },
+      steps: {
+        en: ["Finish lower-body day with 15 min at 6–8% incline, 4.8 km/h to flush legs and burn extra fat.", "Keep hands off the handrails and swing your arms naturally.", "Take smooth, controlled strides — lower speed slightly if calves feel too tight after RDLs."],
+        te: ["వర్కౌట్ తర్వాత 6–8% ఇంక్లైన్, 4.8 km/h తో 15 నిమిషాలు నడవండి.", "హ్యాండిల్స్ పట్టుకోకుండా చేతులు ఊపుతూ నడవండి.", "పిక్కలు బిగుతుగా అనిపిస్తే స్పీడ్ కొంచెం తగ్గించి నిటారుగా నడవండి."]
+      },
+      breath: { en: "Steady rhythmic breathing throughout.", te: "స్థిరంగా, నెమ్మదిగా శ్వాస తీసుకోండి." },
+      avoid: {
+        en: ["Leaning heavily on the handrails or console.", "Over-striding on an incline."],
+        te: ["హ్యాండిల్స్‌పై ఆనుకుని నడవకండి.", "ఇంక్లైన్‌పై మరీ పెద్ద అడుగులు వేయకండి."]
+      }
+    },
+    c1: {
+      vid: "Ii71nAaRc_8", channel: "Vivian Ngo", query: "treadmill walking warm up form",
+      muscles: { en: ["Joints", "Circulation", "Calves"], te: ["కీళ్లు", "రక్త ప్రసరణ"] },
+      steps: {
+        en: ["Start flat (0–2% incline) at an easy 4.2 km/h for 5 minutes to warm ankles, knees, and hips.", "Roll shoulders back, stand tall, and swing arms naturally to raise heart rate gradually."],
+        te: ["మొదట 0–2% ఇంక్లైన్, 4.2 km/h స్పీడ్‌లో 5 నిమిషాలు నెమ్మదిగా నడిచి కీళ్లను వార్మప్ చేయండి.", "భుజాలు నిటారుగా ఉంచి చేతులు ఊపుతూ నడవండి."]
+      },
+      breath: { en: "Relaxed nasal breathing.", te: "ప్రశాంతంగా ముక్కుతో శ్వాస తీసుకోండి." },
+      avoid: { en: ["Jumping straight to 12% incline cold."], te: ["వార్మప్ లేకుండా నేరుగా 12% ఇంక్లైన్ పెట్టకండి."] }
+    },
+    c2: {
+      vid: "Ii71nAaRc_8", channel: "Vivian Ngo", query: "incline treadmill walking proper form",
+      muscles: { en: ["Glutes", "Hamstrings", "Calves", "Fat-Burn"], te: ["గ్లూట్స్", "హామ్‌స్ట్రింగ్స్", "ఫ్యాట్-బర్న్"] },
+      steps: {
+        en: ["Set 8–12% incline at 4.8–5.5 km/h for 30 steady minutes (start at 8% and build toward 12% over weeks).", "Keep hands OFF the handrails — if you feel forced to grab on, reduce speed by 0.3 km/h or incline by 1–2%.", "Keep chest open, core lightly braced, and take slightly shorter, quicker hill steps rolling heel-to-toe."],
+        te: ["8–12% ఇంక్లైన్, 4.8–5.5 km/h తో 30 నిమిషాలు స్థిరంగా నడవండి (మొదట 8% నుండి నెమ్మదిగా పెంచండి).", "హ్యాండిల్స్ పట్టుకోకండి — పట్టుకోవాల్సి వస్తే స్పీడ్ లేదా ఇంక్లైన్ కొంచెం తగ్గించండి.", "ఛాతీ నిటారుగా ఉంచి, చిన్న, స్థిరమైన అడుగులతో నడవండి."]
+      },
+      breath: { en: "Moderate conversational Zone-2 pace — steady breathing without gasping.", te: "ఆయాసం రాకుండా స్థిరమైన Zone-2 వేగంతో శ్వాస తీసుకోండి." },
+      avoid: {
+        en: ["Holding handrails (drops calorie burn up to 30%).", "Hunching over the console or staring straight down at your feet."],
+        te: ["హ్యాండిల్స్ పట్టుకోవద్దు (కేలరీల బర్న్ 30% వరకు తగ్గుతుంది).", "ముందుకు వంగి కిందకు చూస్తూ నడవకండి."]
+      }
+    },
+    c3: {
+      vid: "Ii71nAaRc_8", channel: "Vivian Ngo", query: "treadmill cool down walk",
+      muscles: { en: ["Recovery", "Heart Rate"], te: ["రికవరీ", "గుండె వేగం"] },
+      steps: {
+        en: ["Drop incline back to 0% and slow speed to 3.8 km/h for 5 minutes so heart rate comes down smoothly.", "Take long relaxed steps and shake out shoulders before stepping off."],
+        te: ["ఇంక్లైన్ 0% చేసి, 3.8 km/h వేగంతో 5 నిమిషాలు నెమ్మదిగా నడిచి గుండె వేగాన్ని సాధారణ స్థితికి తీసుకురండి.", "భుజాలు రిలాక్స్ చేసి తర్వాత దిగండి."]
+      },
+      breath: { en: "Deep slow inhales + long exhales to shift into recovery mode.", te: "లోతుగా గాలి పీల్చి నెమ్మదిగా వదలండి." },
+      avoid: { en: ["Stopping dead from 12% incline without cooling down."], te: ["ఎక్కువ ఇంక్లైన్ నుండి అకస్మాత్తుగా ఆపకండి."] }
+    },
+    c4: {
+      vid: "lqnuY3wiBzA", channel: "Colossus Fitness", altVid: "A2b2EmIg0dA", altChannel: "E3 Rehab", query: "dead bug and forearm plank proper form",
+      muscles: { en: ["Deep Core", "Abs", "Spine Stability"], te: ["డీప్ కోర్", "యాబ్స్", "వెన్నెముక"] },
+      steps: {
+        en: ["Forearm Plank (45s): Elbows under shoulders, glutes & abs braced tight, flat back — zero hip sag.", "Dead Bugs (12 total): Lie on back, arms straight up, knees at 90° above hips. Press lower back FLAT into the floor.", "Slowly extend right arm back and left leg forward, stopping BEFORE your lower back lifts; return and alternate sides."],
+        te: ["ఫోర్‌ఆర్మ్ ప్లాంక్ (45s): భుజాల కింద మోచేతులు పెట్టి శరీరాన్ని నిటారుగా ఉంచండి.", "డెడ్ బగ్స్ (12): వెల్లకిలా పడుకుని చేతులు పైకి, మోకాళ్లు 90° ఎత్తి నడుమును నేలకు గట్టిగా ఆనించండి.", "నెమ్మదిగా కుడి చెయ్యి వెనక్కి, ఎడమ కాలు ముందుకు చాపి నడుము లేవకుండా వెనక్కి రండి; రెండు వైపులా మార్చి చేయండి."]
+      },
+      breath: { en: "Exhale slowly as you extend opposite arm & leg → inhale as you return to center.", te: "చెయ్యి-కాలు చాపేటప్పుడు నెమ్మదిగా గాలి వదలండి → వెనక్కి వచ్చేటప్పుడు పీల్చండి." },
+      avoid: {
+        en: ["Letting a gap open under your lower back during Dead Bugs.", "Rushing reps — slow 3-second control hits abs 3× harder."],
+        te: ["డెడ్ బగ్స్ చేసేటప్పుడు నడుము కింద గ్యాప్ రానివ్వకండి.", "వేగంగా కాకుండా నెమ్మదిగా, నియంత్రణతో చేయండి."]
+      }
+    },
+    r_1: {
+      vid: "Ii71nAaRc_8", channel: "Vivian Ngo", query: "walking posture proper form",
+      muscles: { en: ["Active Recovery", "Steps / Fat-Loss"], te: ["యాక్టివ్ రికవరీ", "నడక"] },
+      steps: {
+        en: ["Easy 25-minute flat walk indoors or outdoors to boost weekly step count without adding fatigue.", "Keep posture relaxed and tall; let arms swing freely."],
+        te: ["అలసట లేకుండా 25 నిమిషాలు సాధారణ వేగంతో నడవండి.", "శరీరం రిలాక్స్‌గా, నిటారుగా ఉంచి నడవండి."]
+      },
+      breath: { en: "Easy, effortless breathing.", te: "సులభంగా, ప్రశాంతంగా శ్వాస తీసుకోండి." },
+      avoid: { en: ["Turning Sunday recovery into a high-intensity workout — let muscles rebuild."], te: ["ఆదివారం ఎక్కువ కష్టపడకండి — కండరాలు రికవర్ అవ్వడానికి సమయం ఇవ్వండి."] }
+    },
+    r_2: {
+      vid: "nMbJf3OAGxs", channel: "Yoga with Joelle", query: "10 min hip hamstring shoulder mobility routine",
+      muscles: { en: ["Hips", "Hamstrings", "Shoulders", "Thoracic Spine"], te: ["తుంటి", "హామ్‌స్ట్రింగ్స్", "భుజాలు"] },
+      steps: {
+        en: ["Follow the 10-minute video flow or cycle: Arm circles (1m), Thread-the-Needle (2m), Low Lunge with Twist (2m), Gentle Hamstring Stretch (2m), Deep Squat Hold (2m), Child's Pose (1m).", "Move gently to mild tension — never force into sharp joint pain."],
+        te: ["10 నిమిషాల వీడియో ఫాలో అవ్వండి లేదా: చేతులు తిప్పడం (1m), థ్రెడ్-ది-నీడిల్ (2m), లో లంజ్ ట్విస్ట్ (2m), హామ్‌స్ట్రింగ్ స్ట్రెచ్ (2m), డీప్ స్క్వాట్ (2m), చైల్డ్స్ పోజ్ (1m).", "నొప్పి వచ్చేలా బలవంతం చేయకుండా సున్నితంగా స్ట్రెచ్ చేయండి."]
+      },
+      breath: { en: "Slow 4-second inhales and 6-second exhales to help tight muscles release.", te: "4 సెకన్లు గాలి పీల్చి, 6 సెకన్లు నెమ్మదిగా వదలండి — కండరాలు రిలాక్స్ అవుతాయి." },
+      avoid: { en: ["Bouncing aggressively inside stretches or holding your breath."], te: ["స్ట్రెచింగ్‌లో కుదుపులు ఇవ్వకండి, శ్వాస ఆపకండి."] }
     }
   };
 
@@ -1416,10 +1895,10 @@
   ];
 
   const PREP_STEPS = [
-    { id: "p1", min: "15 min", title: { en: "Marinate chicken in 2 batches", te: "చికెన్ 2 రకాలుగా మ్యారినేట్ చేయండి" }, desc: { en: "Split 750–900 g into two containers: Batch 1 (curd, turmeric, chili, garam masala, ginger-garlic, lemon) and Batch 2 (cracked pepper, coriander powder, ginger-garlic, lemon).", te: "750–900 g చికెన్‌ను రెండు డబ్బాల్లో వేసి: బ్యాచ్ 1 (పెరుగు, పసుపు, కారం, గరం మసాలా, అల్లం-వెల్లుల్లి, నిమ్మరసం) మరియు బ్యాచ్ 2 (మిరియాలు, ధనియాల పొడి, అల్లం-వెల్లుల్లి, నిమ్మరసం) కలపండి." } },
-    { id: "p2", min: "20 min", title: { en: "Pressure-cook base dal & boil 12 eggs", te: "పప్పు & 12 గుడ్లు ఉడికించండి" }, desc: { en: "Cook 150 g dry toor/moong dal (3 whistles = 3 lunches, 50 g dry each). Hard-boil 12 eggs so 11:15 PM shift snacks are peel-and-eat.", te: "150 g పొడి పప్పు (3 విజిల్స్ = 3 లంచ్‌లు, ఒక్కోసారి 50 g) మరియు 12 గుడ్లు ఉడికించి ఫ్రిజ్‌లో పెడితే 11:15 PM స్నాక్స్ సిద్ధంగా ఉంటాయి." } },
-    { id: "p3", min: "15 min", title: { en: "Chop onion-tomato-chili box", te: "ఉల్లి-టమాటా-మిర్చి బాక్స్" }, desc: { en: "Finely chop 4 onions, 4 tomatoes, green chilies, and coriander into airtight containers. Cuts weekday cooking to ~10 minutes.", te: "4 ఉల్లిపాయలు, 4 టమాటాలు, పచ్చిమిర్చి, కొత్తిమీర తరిగి డబ్బాల్లో పెడితే రోజూ 10 నిమిషాల్లో వంట అయిపోతుంది." } },
-    { id: "p4", min: "10 min", title: { en: "Portion snacks & soak green moong", te: "స్నాక్స్ ప్యాకింగ్ & పెసలు నానబెట్టండి" }, desc: { en: "Portion roasted chana into 25 g zip bags. Soak 200 g green moong Monday night for Tuesday's pesarattu.", te: "పుట్నాలను 25 g ప్యాకెట్లుగా వేయండి. మంగళవారం పెసరట్టు కోసం సోమవారం రాత్రి 200 g పచ్చ పెసలు నానబెట్టండి." } }
+    { id: "p1", min: "15 min", sec: 900, title: { en: "Marinate chicken in 2 batches", te: "చికెన్ 2 రకాలుగా మ్యారినేట్ చేయండి" }, desc: { en: "Split 750–900 g into two containers: Batch 1 (curd, turmeric, chili, garam masala, ginger-garlic, lemon) and Batch 2 (cracked pepper, coriander powder, ginger-garlic, lemon).", te: "750–900 g చికెన్‌ను రెండు డబ్బాల్లో వేసి: బ్యాచ్ 1 (పెరుగు, పసుపు, కారం, గరం మసాలా, అల్లం-వెల్లుల్లి, నిమ్మరసం) మరియు బ్యాచ్ 2 (మిరియాలు, ధనియాల పొడి, అల్లం-వెల్లుల్లి, నిమ్మరసం) కలపండి." } },
+    { id: "p2", min: "20 min", sec: 1200, title: { en: "Pressure-cook base dal & boil 12 eggs", te: "పప్పు & 12 గుడ్లు ఉడికించండి" }, desc: { en: "Cook 150 g dry toor/moong dal (3 whistles = 3 lunches, 50 g dry each). Hard-boil 12 eggs so 11:15 PM shift snacks are peel-and-eat.", te: "150 g పొడి పప్పు (3 విజిల్స్ = 3 లంచ్‌లు, ఒక్కోసారి 50 g) మరియు 12 గుడ్లు ఉడికించి ఫ్రిజ్‌లో పెడితే 11:15 PM స్నాక్స్ సిద్ధంగా ఉంటాయి." } },
+    { id: "p3", min: "15 min", sec: 900, title: { en: "Chop onion-tomato-chili box", te: "ఉల్లి-టమాటా-మిర్చి బాక్స్" }, desc: { en: "Finely chop 4 onions, 4 tomatoes, green chilies, and coriander into airtight containers. Cuts weekday cooking to ~10 minutes.", te: "4 ఉల్లిపాయలు, 4 టమాటాలు, పచ్చిమిర్చి, కొత్తిమీర తరిగి డబ్బాల్లో పెడితే రోజూ 10 నిమిషాల్లో వంట అయిపోతుంది." } },
+    { id: "p4", min: "10 min", sec: 600, title: { en: "Portion snacks & soak green moong", te: "స్నాక్స్ ప్యాకింగ్ & పెసలు నానబెట్టండి" }, desc: { en: "Portion roasted chana into 25 g zip bags. Soak 200 g green moong Monday night for Tuesday's pesarattu.", te: "పుట్నాలను 25 g ప్యాకెట్లుగా వేయండి. మంగళవారం పెసరట్టు కోసం సోమవారం రాత్రి 200 g పచ్చ పెసలు నానబెట్టండి." } }
   ];
 
   const RECIPES = [
@@ -1430,18 +1909,20 @@
         te: ["నాన్-స్టిక్ పాన్‌లో ½ స్పూన్ నూనె వేసి ఉల్లి, పచ్చిమిర్చి 2 నిమిషాలు వేయించండి.", "టమాటా, పసుపు, కారం, ఉప్పు వేసి 2 నిమిషాలు ఉడికించండి (అంటుతుంటే 1 స్పూన్ నీళ్లు వేయండి).", "గిలకొట్టిన గుడ్లు పోసి 2–3 నిమిషాలు కలుపుతూ ఉడికించి కొత్తిమీర చల్లండి."]
       }
     },
-    { id: "r2", title: { en: "Low-Oil Tawa / Pepper Chicken", te: "లో-ఆయిల్ తవా / పెప్పర్ చికెన్" }, meta: "14 min · 35 g prot · ~215 kcal",
+    { id: "r2", title: { en: "Low-Oil Tawa / Pepper Chicken", te: "లో-ఆయిల్ తవా / పెప్పర్ చికెన్" }, meta: "14 min · 35 g prot · ~215 kcal", meta2x: "16 min · 70 g prot · ~430 kcal (2 meals)",
       ing: { en: "150 g raw chicken breast, 2 tbsp curd, 1 tsp ginger-garlic paste, ½ tsp chili (or 1 tsp black pepper), ¼ tsp turmeric, ½ tsp garam masala, ½ tsp oil, lemon, salt.", te: "150 g పచ్చి చికెన్ బ్రెస్ట్, 2 స్పూన్ల పెరుగు, 1 స్పూన్ అల్లం-వెల్లుల్లి, ½ స్పూన్ కారం (లేదా 1 స్పూన్ మిరియాలు), ¼ స్పూన్ పసుపు, ½ స్పూన్ గరం మసాలా, ½ స్పూన్ నూనె, నిమ్మరసం, ఉప్పు." },
+      ing2x: { en: "300 g raw chicken breast (Lunch + Dinner), 4 tbsp curd, 2 tsp ginger-garlic paste, 1 tsp chili (or 2 tsp black pepper), ½ tsp turmeric, 1 tsp garam masala, 1 tsp oil, 1 lemon, salt.", te: "300 g పచ్చి చికెన్ బ్రెస్ట్ (లంచ్ + డిన్నర్), 4 స్పూన్ల పెరుగు, 2 స్పూన్ల అల్లం-వెల్లుల్లి, 1 స్పూన్ కారం (లేదా 2 స్పూన్ల మిరియాలు), ½ స్పూన్ పసుపు, 1 స్పూన్ గరం మసాలా, 1 స్పూన్ నూనె, 1 నిమ్మకాయ, ఉప్పు." },
       steps: {
-        en: ["Mix chicken with curd, ginger-garlic, spices, lemon, salt; rest 20 min (or use Sunday batch).", "Brush ½ tsp oil on hot non-stick tawa; lay chicken in a single layer.", "Sear 4 min undisturbed, flip, cover 4 min on medium-low, then uncover 1 min to char."],
-        te: ["చికెన్‌కు పెరుగు, అల్లం-వెల్లుల్లి, మసాలాలు, నిమ్మరసం, ఉప్పు కలిపి 20 నిమిషాలు ఉంచండి.", "వేడి నాన్-స్టిక్ తవాపై ½ స్పూన్ నూనె రాసి చికెన్ ముక్కలను విడివిడిగా పరచండి.", "4 నిమిషాలు కాల్చి, తిప్పి మూత పెట్టి 4 నిమిషాలు ఉడికించి, 1 నిమిషం రోస్ట్ చేయండి."]
+        en: ["Mix chicken with curd, ginger-garlic, spices, lemon, salt; rest 20 min (or use Sunday batch).", "Brush ½ tsp oil (1 tsp for 2× batch) on hot non-stick tawa; lay chicken in a single layer.", "Sear 4 min undisturbed, flip, cover 4 min on medium-low, then uncover 1 min to char."],
+        te: ["చికెన్‌కు పెరుగు, అల్లం-వెల్లుల్లి, మసాలాలు, నిమ్మరసం, ఉప్పు కలిపి 20 నిమిషాలు ఉంచండి.", "వేడి నాన్-స్టిక్ తవాపై ½ స్పూన్ (2× కు 1 స్పూన్) నూనె రాసి చికెన్ ముక్కలను విడివిడిగా పరచండి.", "4 నిమిషాలు కాల్చి, తిప్పి మూత పెట్టి 4 నిమిషాలు ఉడికించి, 1 నిమిషం రోస్ట్ చేయండి."]
       }
     },
-    { id: "r3", title: { en: "Pan-Seared Masala Fish", te: "పాన్-సియర్డ్ మసాలా చేప" }, meta: "10 min · 32 g prot · ~200 kcal",
+    { id: "r3", title: { en: "Pan-Seared Masala Fish", te: "పాన్-సియర్డ్ మసాలా చేప" }, meta: "10 min · 32 g prot · ~200 kcal", meta2x: "12 min · 64 g prot · ~400 kcal (2 meals)",
       ing: { en: "150 g raw fish fillet, ½ tsp ginger-garlic paste, ½ tsp chili powder, ¼ tsp turmeric, ½ tsp coriander powder, 1 tsp lemon juice, ½ tsp oil, salt.", te: "150 g చేప ముక్కలు, ½ స్పూన్ అల్లం-వెల్లుల్లి, ½ స్పూన్ కారం, ¼ స్పూన్ పసుపు, ½ స్పూన్ ధనియాల పొడి, 1 స్పూన్ నిమ్మరసం, ½ స్పూన్ నూనె, ఉప్పు." },
+      ing2x: { en: "300 g raw fish fillets (Fri Lunch + Dinner), 1 tsp ginger-garlic paste, 1 tsp chili powder, ½ tsp turmeric, 1 tsp coriander powder, 2 tsp lemon juice, 1 tsp oil, salt.", te: "300 g చేప ముక్కలు (శుక్రవారం లంచ్ + డిన్నర్), 1 స్పూన్ అల్లం-వెల్లుల్లి, 1 స్పూన్ కారం, ½ స్పూన్ పసుపు, 1 స్పూన్ ధనియాల పొడి, 2 స్పూన్ల నిమ్మరసం, 1 స్పూన్ నూనె, ఉప్పు." },
       steps: {
-        en: ["Pat fish dry; rub spices, ginger-garlic, salt, and lemon on both sides; rest 10 min.", "Heat ½ tsp oil on medium-hot non-stick tawa; cook 3–4 min without moving.", "Flip gently and cook 3 more min until opaque and flaky."],
-        te: ["చేపను తడి లేకుండా తుడిచి మసాలాలు, అల్లం-వెల్లుల్లి, ఉప్పు, నిమ్మరసం పట్టించి 10 నిమిషాలు ఉంచండి.", "½ స్పూన్ నూనెతో వేడి తవాపై 3–4 నిమిషాలు కదపకుండా కాల్చండి.", "నెమ్మదిగా తిప్పి మరో 3 నిమిషాలు ఉడికే వరకు కాల్చండి."]
+        en: ["Pat fish dry; rub spices, ginger-garlic, salt, and lemon on both sides; rest 10 min.", "Heat ½ tsp oil (1 tsp for 2× batch) on medium-hot non-stick tawa; cook 3–4 min without moving.", "Flip gently and cook 3 more min until opaque and flaky."],
+        te: ["చేపను తడి లేకుండా తుడిచి మసాలాలు, అల్లం-వెల్లుల్లి, ఉప్పు, నిమ్మరసం పట్టించి 10 నిమిషాలు ఉంచండి.", "½ స్పూన్ (2× కు 1 స్పూన్) నూనెతో వేడి తవాపై 3–4 నిమిషాలు కదపకుండా కాల్చండి.", "నెమ్మదిగా తిప్పి మరో 3 నిమిషాలు ఉడికే వరకు కాల్చండి."]
       }
     },
     { id: "r4", title: { en: "Spiced Paneer Tikka or Bhurji", te: "మసాలా పనీర్ టిక్కా లేదా భుర్జీ" }, meta: "12 min · 24 g prot · ~320 kcal",
@@ -1610,6 +2091,11 @@
     water: typeof todaySnap.water === "number" ? todaySnap.water : 0,
     teaAm: Boolean(todaySnap.teaAm),
     teaPm: Boolean(todaySnap.teaPm),
+    extraKcal: typeof todaySnap.extraKcal === "number" ? todaySnap.extraKcal : 0,
+    extraProt: typeof todaySnap.extraProt === "number" ? todaySnap.extraProt : 0,
+    showExtraForm: false,
+    showWarmup: false,
+    recipeBatch: {},
     sunUseChicken: Boolean(saved.sunUseChicken),
     postUseCurd: Boolean(saved.postUseCurd),
     groceryChecked: saved.groceryChecked || {},
@@ -1629,6 +2115,8 @@
       water: state.water,
       teaAm: state.teaAm,
       teaPm: state.teaPm,
+      extraKcal: state.extraKcal,
+      extraProt: state.extraProt,
       setsDone: { ...state.setsDone }
     };
     const keys = Object.keys(state.dailyData).sort();
@@ -1643,6 +2131,8 @@
     state.water = typeof snap.water === "number" ? snap.water : 0;
     state.teaAm = Boolean(snap.teaAm);
     state.teaPm = Boolean(snap.teaPm);
+    state.extraKcal = typeof snap.extraKcal === "number" ? snap.extraKcal : 0;
+    state.extraProt = typeof snap.extraProt === "number" ? snap.extraProt : 0;
     state.setsDone = snap.setsDone ? { ...snap.setsDone } : {};
   }
 
@@ -1877,15 +2367,19 @@
     const nowMin = getNowShiftMinutes();
     const wk = WORKOUTS[day.workout];
     const events = [
-      ...day.meals.map(m => ({
-        id: m.id,
-        min: m.min,
-        time: m.time,
-        label: L(m.slot),
-        desc: getMealInfo(day, m).title,
-        done: Boolean(state.eaten[m.id]),
-        kind: "meal"
-      })),
+      ...day.meals.map(m => {
+        const info = getMealInfo(day, m);
+        return {
+          id: m.id,
+          min: m.min,
+          time: m.time,
+          label: L(m.slot),
+          desc: info.title,
+          recipe: info.recipe || null,
+          done: Boolean(state.eaten[m.id]),
+          kind: "meal"
+        };
+      }),
       {
         id: "workout",
         min: 1020, // 5:00 PM
@@ -2019,8 +2513,8 @@
   function renderToday() {
     const day = DAYS[todayIdx];
     const teaCount = (state.teaAm ? 1 : 0) + (state.teaPm ? 1 : 0);
-    let eatenKcal = teaCount * 35;
-    let eatenProt = 0;
+    let eatenKcal = teaCount * 35 + (state.extraKcal || 0);
+    let eatenProt = state.extraProt || 0;
     day.meals.forEach(m => {
       if (state.eaten[m.id]) {
         const info = getMealInfo(day, m);
@@ -2032,6 +2526,15 @@
     const wkProg = getWorkoutProgress(day.workout);
     const cue = getLiveCue(day);
     const latest = state.logs[0];
+
+    const kcalDiff = 1950 - eatenKcal;
+    const protDiff = 140 - eatenProt;
+    const kcalRemText = kcalDiff >= 0
+      ? `${kcalDiff} kcal ${t("remaining_left")}`
+      : `${Math.abs(kcalDiff)} kcal ${t("over_target")}`;
+    const protRemText = protDiff > 0
+      ? `${protDiff}g P ${t("remaining_left")}`
+      : `✓ ${t("goal_hit")}`;
 
     // Last 7 days adherence strip (ending today)
     const weekCells = [];
@@ -2058,6 +2561,15 @@
         </div>
         <h2 class="cue-title">${escapeHtml(cue.active.label)}</h2>
         <p class="cue-sub">${escapeHtml(cue.active.desc)}</p>
+        ${cue.active.kind === "meal" && !cue.active.done ? `
+          <div class="cue-actions">
+            <button type="button" data-eat="${cue.active.id}" class="cue-btn primary">${t("mark_eaten_btn")}</button>
+            ${cue.active.recipe ? `<button type="button" data-open-recipe="${cue.active.recipe}" class="cue-btn">${t("view_recipe")} →</button>` : ""}
+          </div>` : ""}
+        ${cue.active.kind === "workout" && !cue.active.done ? `
+          <div class="cue-actions">
+            <button type="button" id="cue-start-wk" class="cue-btn primary">${t("start_workout_btn")}</button>
+          </div>` : ""}
         <div class="shift-bar-wrap">
           <div class="shift-bar-labels">
             <span>${t("wake_lbl")}</span>
@@ -2079,16 +2591,21 @@
         </div>
 
         <div class="rings-grid">
-          ${ringSvg(eatenKcal / 1950, "var(--accent)", t("calories"), eatenKcal, "/ 1,950")}
+          ${ringSvg(eatenKcal / 1950, kcalDiff < -100 ? "var(--amber)" : "var(--accent)", t("calories"), eatenKcal, "/ 1,950")}
           ${ringSvg(eatenProt / 140, "var(--amber)", t("protein"), eatenProt + "g", "/ 140g")}
           ${ringSvg(state.water / 12, "var(--blue)", t("water"), (state.water * 0.25).toFixed(2) + "L", "/ 3.0L")}
+        </div>
+
+        <div class="remaining-strip tabular">
+          <span style="color:${kcalDiff < -100 ? "var(--amber)" : "var(--ink-2)"};">${kcalRemText}</span>
+          <span style="color:${protDiff <= 0 ? "var(--accent)" : "var(--amber)"};">${protRemText}</span>
         </div>
 
         <div class="quick-bar">
           <div class="water-row">
             <button type="button" id="btn-sub-water" class="btn-soft btn-outline" style="width:42px;" aria-label="Remove 250 ml water">−</button>
-            <button type="button" id="btn-add-water" class="btn-soft btn-blue flex-1">
-              <span>💧</span><span>${t("add_water")} (${state.water}/12)</span>
+            <button type="button" id="btn-add-water" class="btn-soft ${state.water >= 12 ? "btn-green" : "btn-blue"} flex-1">
+              <span>💧</span><span>${state.water >= 12 ? `✓ ${t("goal_hit")} (${(state.water * 0.25).toFixed(2)}L)` : `${t("add_water")} (${state.water}/12)`}</span>
             </button>
           </div>
           <div class="tea-row">
@@ -2125,9 +2642,28 @@
       <!-- Checkable Today Meals -->
       <section class="card">
         <div class="card-header">
-          <h3 class="card-title">${L(day.name)} · ${t("tab_meals")}</h3>
-          <span class="text-xs muted">${t("tap_to_log")}</span>
+          <div>
+            <h3 class="card-title">${L(day.name)} · ${t("tab_meals")}</h3>
+            <span class="text-2xs muted">${t("tap_to_log")}</span>
+          </div>
+          <button type="button" id="btn-toggle-extra" class="swap-chip ${state.showExtraForm || state.extraKcal ? "active" : ""}">${t("extra_snack_btn")}</button>
         </div>
+
+        ${state.showExtraForm || state.extraKcal ? `
+          <div class="card-soft" style="margin-bottom:10px;">
+            ${state.extraKcal || state.extraProt ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:${state.showExtraForm ? "8px" : "0"};">
+                <span class="text-xs font-bold tabular" style="color:var(--amber);">${t("extra_label")}: +${state.extraKcal} kcal${state.extraProt ? ` · +${state.extraProt}g P` : ""}</span>
+                <button type="button" id="btn-clear-extra" class="text-xs font-bold muted">${t("reset")}</button>
+              </div>` : ""}
+            ${state.showExtraForm ? `
+              <form id="extra-form" class="log-grid">
+                <input id="input-extra-kcal" class="field tabular" type="number" min="0" max="2000" step="10" placeholder="${t("extra_kcal_ph")}" required>
+                <input id="input-extra-prot" class="field tabular" type="number" min="0" max="200" step="1" placeholder="${t("extra_prot_ph")}">
+                <button type="submit" class="btn-soft btn-primary">${t("add_btn")}</button>
+              </form>` : ""}
+          </div>` : ""}
+
         <div class="stack">
           ${day.meals.map(m => {
             const done = Boolean(state.eaten[m.id]);
@@ -2163,7 +2699,7 @@
       <section class="card">
         <h3 class="card-title" style="margin-bottom:10px;">${t("progress_log")}</h3>
         <form id="log-form" class="log-grid">
-          <input id="input-weight" class="field tabular" type="number" step="0.1" min="30" max="250" placeholder="${t("weight_ph")} (e.g. 81.0)" value="${latest ? latest.weight : ""}" required>
+          <input id="input-weight" class="field tabular" type="number" step="0.1" min="30" max="250" placeholder="${t("weight_ph")}" value="${latest ? latest.weight : ""}" required>
           <input id="input-waist" class="field tabular" type="number" step="0.1" min="40" max="200" placeholder="${t("waist_ph")}" value="${latest && latest.waist ? latest.waist : ""}">
           <button type="submit" class="btn-soft btn-primary">${t("save_btn")}</button>
         </form>
@@ -2185,7 +2721,9 @@
   function renderMeals() {
     const day = DAYS[state.selectedDay];
     const totals = getDayMealTotals(day);
+    const isViewingToday = day.id === todayIdx;
     const dotColor = { amber: "var(--amber)", green: "var(--accent)", blue: "var(--blue)" };
+    const wkShort = { A: t("wk_A_lbl"), B: t("wk_B_lbl"), cardio: t("wk_cardio_lbl"), rest: t("wk_rest_lbl") }[day.workout];
 
     return `
       <!-- Day Selector Pills -->
@@ -2200,12 +2738,15 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="section-title">${L(day.name)}${day.id === todayIdx ? ` (${t("today_tag")})` : ""}</h2>
+            <h2 class="section-title">${L(day.name)}${isViewingToday ? ` (${t("today_tag")})` : ""}</h2>
             <p class="text-xs muted font-bold tabular" style="margin:2px 0 0;">
               ${t("meals_total")}: ${totals.kcal} kcal · ${totals.prot}g P · ${t("plus_teas")} = ${totals.kcal + 70} kcal
             </p>
           </div>
-          ${badgeHtml(day)}
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+            ${badgeHtml(day)}
+            <span class="text-2xs font-bold muted">5:00 PM · ${wkShort}</span>
+          </div>
         </div>
 
         <p class="card-soft text-xs ink-2" style="margin:0 0 12px;">${t("fixed_note")}</p>
@@ -2213,14 +2754,16 @@
         <div class="stack">
           ${day.meals.map(m => {
             const info = getMealInfo(day, m);
+            const done = isViewingToday && Boolean(state.eaten[m.id]);
             return `
-              <div class="card-soft">
+              <div class="card-soft ${done ? "meal-row done" : ""}" style="${done ? "display:block;" : ""}">
                 <div class="meal-meta-row">
                   <span class="meal-time">${m.time} · ${L(m.slot)}</span>
                   <span class="meal-macros tabular">${info.kcal} kcal · ${info.prot}g P</span>
                 </div>
                 <p class="meal-title">${escapeHtml(info.title)}</p>
                 <div class="meal-actions">
+                  ${isViewingToday ? `<button type="button" data-eat="${m.id}" class="swap-chip ${done ? "active" : ""}">${done ? t("eaten_pill") : t("mark_eaten_btn")}</button>` : ""}
                   ${info.recipe ? `<button type="button" data-open-recipe="${info.recipe}" class="inline-link">${t("view_recipe")} →</button>` : ""}
                   ${m.isSunSwap ? `
                     <button type="button" data-swap-sun="paneer" class="swap-chip ${!state.sunUseChicken ? "active" : ""}">${t("sun_swap_paneer")}</button>
@@ -2239,6 +2782,14 @@
     const progPct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
     const timerPct = timerTotal > 0 ? timerSec / timerTotal : 0;
     const r = 42, c = 2 * Math.PI * r;
+    const warmupList = WARMUPS[state.selectedWorkout];
+
+    // Count completed workout days in the last 7 days
+    let wkDoneCount = 0;
+    for (let off = -6; off <= 0; off++) {
+      const k = formatLocalKey(getShiftDateObj(off));
+      if (state.dayStatus[k] && state.dayStatus[k].wkDone) wkDoneCount++;
+    }
 
     const splits = [
       { k: "A", lbl: t("wk_A_lbl"), sub: t("wk_A_sub") },
@@ -2250,7 +2801,10 @@
     return `
       <!-- Weekly Split Strip -->
       <section class="card">
-        <h2 class="card-title" style="margin-bottom:10px;">${t("weekly_split")}</h2>
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 class="card-title">${t("weekly_split")}</h2>
+          <span class="badge badge-green tabular">${wkDoneCount}/6 ${t("sessions_week")}</span>
+        </div>
         <div class="split-grid">
           ${splits.map(x => `
             <button type="button" data-select-wk="${x.k}" class="split-btn ${state.selectedWorkout === x.k ? "active" : ""}">
@@ -2275,6 +2829,7 @@
             <div class="text-xs font-bold muted">${t("rest_timer")}</div>
             <div class="preset-row">
               ${[
+                { s: 45, lbl: "45s" },
                 { s: 60, lbl: "60s" },
                 { s: 90, lbl: "90s" },
                 { s: 300, lbl: "5m" },
@@ -2301,7 +2856,20 @@
         </div>
       </section>
 
-      <!-- Exercise Logger -->
+      ${warmupList ? `
+        <!-- Optional 5-Min Warm-Up Card for Lifting Days -->
+        <section class="card" style="padding:12px 16px;">
+          <button type="button" id="btn-toggle-warmup" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="card-title" style="font-size:13.5px;">🔥 ${t("warmup_title")}</span>
+            <span class="text-xs font-bold muted">${state.showWarmup ? "−" : "+"}</span>
+          </button>
+          ${state.showWarmup ? `
+            <ul class="rule-list" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+              ${L(warmupList).map(w => `<li>${escapeHtml(w)}</li>`).join("")}
+            </ul>` : ""}
+        </section>` : ""}
+
+      <!-- Exercise Logger with Form & Video Guides -->
       <section class="card">
         <div class="card-header" style="margin-bottom:8px;">
           <div>
@@ -2319,10 +2887,14 @@
             const wt = state.weights[ex.id] !== undefined ? state.weights[ex.id] : ex.defaultKg;
             return `
               <div class="card-soft">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-                  <div style="min-width:0;">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                  <div style="min-width:0;flex:1;">
                     <p class="card-title" style="font-size:13.5px;">${L(ex.name)}</p>
                     <p class="text-xs muted" style="margin:2px 0 0;">${ex.sets} × ${ex.reps}</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
+                      <button type="button" data-open-guide="${ex.id}" class="guide-btn">${t("form_video_btn")}</button>
+                      ${ex.timerSec ? `<button type="button" data-start-sec="${ex.timerSec}" class="swap-chip">⏱ ${ex.timerLabel}</button>` : ""}
+                    </div>
                   </div>
                   ${ex.numericKg ? `
                     <div class="stepper">
@@ -2347,6 +2919,97 @@
         </div>
       </section>
     `;
+  }
+
+  function openExerciseGuide(exId, useAltVideo) {
+    const g = EXERCISE_GUIDES[exId];
+    if (!g) return;
+    let exObj = null;
+    Object.values(WORKOUTS).some(w => {
+      const f = w.exercises.find(e => e.id === exId);
+      if (f) { exObj = f; return true; }
+      return false;
+    });
+    const activeVid = (useAltVideo && g.altVid) ? g.altVid : g.vid;
+    const activeChan = (useAltVideo && g.altChannel) ? g.altChannel : g.channel;
+    const ytWatch = `https://www.youtube.com/watch?v=${activeVid}`;
+    const ytSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(g.query)}`;
+    const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+
+    document.getElementById("guide-title").textContent = exObj ? L(exObj.name) : exId;
+    document.getElementById("guide-sub").textContent = exObj ? `${exObj.sets} × ${exObj.reps}` : "";
+
+    document.getElementById("guide-body").innerHTML = `
+      ${g.altVid ? `
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btn-vid-primary" class="preset-chip flex-1 ${!useAltVideo ? "active" : ""}" style="padding:7px 10px;">${t("switch_deadbug")}</button>
+          <button type="button" id="btn-vid-alt" class="preset-chip flex-1 ${useAltVideo ? "active" : ""}" style="padding:7px 10px;">${t("switch_plank")}</button>
+        </div>` : ""}
+
+      <div class="video-box" id="guide-video-box">
+        <button type="button" id="btn-play-embed" class="video-facade" aria-label="${escapeHtml(t("watch_video"))}">
+          <img src="https://i.ytimg.com/vi/${activeVid}/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play-overlay">
+            <span class="play-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+            </span>
+            <span class="text-xs font-extrabold">${t("watch_video")}</span>
+          </div>
+          <span class="video-channel">${escapeHtml(activeChan)}</span>
+        </button>
+      </div>
+
+      ${isOffline ? `<p class="text-2xs muted" style="margin:-4px 0 0;">📡 ${t("offline_video_note")}</p>` : ""}
+
+      <div style="display:flex;gap:8px;">
+        <a href="${ytWatch}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-primary flex-1" style="text-decoration:none;">${t("open_youtube")}</a>
+        <a href="${ytSearch}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-outline" style="text-decoration:none;">${t("more_videos")}</a>
+      </div>
+
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:6px;">${t("target_muscles")}</p>
+        <div class="muscle-chips">
+          ${L(g.muscles).map(m => `<span class="badge badge-green">${escapeHtml(m)}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="card-soft">
+        <p class="card-title" style="font-size:13px;margin-bottom:6px;">✅ ${t("form_steps_lbl")}</p>
+        <ol class="recipe-steps" style="margin-top:0;">
+          ${L(g.steps).map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+        </ol>
+      </div>
+
+      <div class="card-soft">
+        <p class="card-title" style="font-size:13px;margin-bottom:4px;">💨 ${t("breathing_lbl")}</p>
+        <p class="text-xs ink-2" style="margin:0;line-height:1.5;">${escapeHtml(L(g.breath))}</p>
+      </div>
+
+      <div class="warn-box">
+        <p class="card-title" style="font-size:13px;margin-bottom:6px;color:var(--amber);">⚠️ ${t("avoid_lbl")}</p>
+        <ul class="rule-list">
+          ${L(g.avoid).map(a => `<li>${escapeHtml(a)}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+
+    const playBtn = document.getElementById("btn-play-embed");
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        const box = document.getElementById("guide-video-box");
+        if (box) {
+          box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${activeVid}?autoplay=1&rel=0&playsinline=1" title="${escapeHtml(exObj ? L(exObj.name) : "Form video")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        }
+      });
+    }
+
+    const pBtn = document.getElementById("btn-vid-primary");
+    if (pBtn) pBtn.addEventListener("click", () => openExerciseGuide(exId, false));
+    const aBtn = document.getElementById("btn-vid-alt");
+    if (aBtn) aBtn.addEventListener("click", () => openExerciseGuide(exId, true));
+
+    const dlg = document.getElementById("guide-dialog");
+    if (!dlg.open) dlg.showModal();
   }
 
   function getGroceryQty(item, filter, dayIdx) {
@@ -2395,9 +3058,12 @@
           ].map(f => `
             <button type="button" data-gfilter="${f.id}" class="pill-btn ${state.groceryFilter === f.id ? "active" : ""}">${f.lbl}</button>`).join("")}
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap;">
           <span class="text-xs font-bold tabular">${checkedCount} / ${allVisibleIds.length} ${t("in_cart")}</span>
-          <button type="button" id="btn-clear-grocery" class="text-xs font-bold" style="color:var(--amber);">${t("clear_checks")}</button>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button type="button" id="btn-copy-grocery" class="text-xs font-bold" style="color:var(--accent);">${t("copy_list_btn")}</button>
+            <button type="button" id="btn-clear-grocery" class="text-xs font-bold" style="color:var(--amber);">${t("clear_checks")}</button>
+          </div>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${pct}%;"></div>
@@ -2458,6 +3124,12 @@
 
   function renderRecipes() {
     const prepDone = PREP_STEPS.filter(p => state.prepChecked[p.id]).length;
+    const todayRecipes = new Set();
+    DAYS[todayIdx].meals.forEach(m => {
+      const info = getMealInfo(DAYS[todayIdx], m);
+      if (info.recipe) todayRecipes.add(info.recipe);
+    });
+
     return `
       <!-- Sunday 60-Min Batch Prep -->
       <section class="card">
@@ -2472,16 +3144,16 @@
           ${PREP_STEPS.map(p => {
             const done = Boolean(state.prepChecked[p.id]);
             return `
-              <button type="button" data-prep-id="${p.id}" class="card-soft grocery-btn ${done ? "done" : ""}" style="align-items:flex-start;">
-                <span class="check-circle ${done ? "checked" : ""}" style="margin-top:2px;">${done ? checkIconSvg() : ""}</span>
+              <div class="card-soft" style="display:flex;align-items:flex-start;gap:11px;${done ? "opacity:0.6;" : ""}">
+                <button type="button" data-prep-id="${p.id}" class="check-circle ${done ? "checked" : ""}" style="margin-top:2px;" aria-label="Toggle ${escapeHtml(L(p.title))}">${done ? checkIconSvg() : ""}</button>
                 <div style="flex:1;min-width:0;">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                    <span class="g-name text-sm font-bold">${L(p.title)}</span>
-                    <span class="text-2xs font-bold" style="color:var(--amber);flex-shrink:0;">${p.min}</span>
+                    <span class="text-sm font-bold" style="${done ? "text-decoration:line-through;" : ""}">${L(p.title)}</span>
+                    <button type="button" data-start-sec="${p.sec}" class="swap-chip">⏱ ${p.min}</button>
                   </div>
                   <p class="text-xs ink-2" style="margin:4px 0 0;line-height:1.45;">${L(p.desc)}</p>
                 </div>
-              </button>`;
+              </div>`;
           }).join("")}
         </div>
       </section>
@@ -2492,19 +3164,29 @@
         <div class="stack-sm">
           ${RECIPES.map((r, idx) => {
             const open = state.openRecipe === r.id;
+            const isToday = todayRecipes.has(r.id);
+            const is2x = Boolean(r.ing2x && state.recipeBatch[r.id]);
             return `
               <div class="accordion-item" id="recipe-card-${r.id}">
                 <button type="button" data-toggle-recipe="${r.id}" class="accordion-trigger" aria-expanded="${open}">
                   <div style="min-width:0;">
-                    <p class="card-title truncate" style="font-size:13.5px;">${idx + 1}. ${L(r.title)}</p>
-                    <p class="text-2xs font-bold" style="color:var(--amber);margin:2px 0 0;">${r.meta}</p>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <p class="card-title truncate" style="font-size:13.5px;">${idx + 1}. ${L(r.title)}</p>
+                      ${isToday ? `<span class="badge badge-green" style="padding:2px 7px;font-size:10px;">${t("used_today")}</span>` : ""}
+                    </div>
+                    <p class="text-2xs font-bold" style="color:var(--amber);margin:2px 0 0;">${is2x ? r.meta2x : r.meta}</p>
                   </div>
                   <span class="font-bold muted" style="font-size:16px;flex-shrink:0;">${open ? "−" : "+"}</span>
                 </button>
                 ${open ? `
                   <div class="accordion-body">
+                    ${r.ing2x ? `
+                      <div style="display:flex;gap:6px;margin-top:10px;">
+                        <button type="button" data-batch-id="${r.id}" data-batch-mode="1" class="swap-chip ${!is2x ? "active" : ""}">${t("batch_1x")}</button>
+                        <button type="button" data-batch-id="${r.id}" data-batch-mode="2" class="swap-chip ${is2x ? "active" : ""}">${t("batch_2x")}</button>
+                      </div>` : ""}
                     <p class="text-xs muted" style="margin:10px 0 0;line-height:1.5;">
-                      <strong style="color:var(--ink);">${t("ingredients_lbl")}</strong> ${L(r.ing)}
+                      <strong style="color:var(--ink);">${t("ingredients_lbl")}</strong> ${L(is2x ? r.ing2x : r.ing)}
                     </p>
                     <ol class="recipe-steps">
                       ${L(r.steps).map(st => `<li>${escapeHtml(st)}</li>`).join("")}
@@ -2586,12 +3268,16 @@
         water: state.water,
         teaAm: state.teaAm,
         teaPm: state.teaPm,
+        extraKcal: state.extraKcal,
+        extraProt: state.extraProt,
         setsDone: { ...state.setsDone }
       };
       state.eaten = {};
       state.water = 0;
       state.teaAm = false;
       state.teaPm = false;
+      state.extraKcal = 0;
+      state.extraProt = 0;
       state.setsDone = {};
       saveState();
       document.getElementById("settings-dialog").close();
@@ -2671,6 +3357,119 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+
+    const cueWk = document.getElementById("cue-start-wk");
+    if (cueWk) {
+      cueWk.addEventListener("click", () => {
+        state.selectedWorkout = DAYS[todayIdx].workout;
+        state.tab = "workout";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const toggleExtra = document.getElementById("btn-toggle-extra");
+    if (toggleExtra) {
+      toggleExtra.addEventListener("click", () => {
+        state.showExtraForm = !state.showExtraForm;
+        render();
+      });
+    }
+
+    const clearExtra = document.getElementById("btn-clear-extra");
+    if (clearExtra) {
+      clearExtra.addEventListener("click", () => {
+        const prev = { extraKcal: state.extraKcal, extraProt: state.extraProt };
+        state.extraKcal = 0;
+        state.extraProt = 0;
+        saveState();
+        render();
+        showToast(t("reset_toast"), () => {
+          state.extraKcal = prev.extraKcal;
+          state.extraProt = prev.extraProt;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    const extraForm = document.getElementById("extra-form");
+    if (extraForm) {
+      extraForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const k = parseInt(document.getElementById("input-extra-kcal").value, 10) || 0;
+        const p = parseInt(document.getElementById("input-extra-prot").value, 10) || 0;
+        if (k > 0 || p > 0) {
+          state.extraKcal += k;
+          state.extraProt += p;
+          state.showExtraForm = false;
+          saveState();
+          showToast(t("saved_toast"));
+          render();
+        }
+      });
+    }
+
+    const toggleWarmup = document.getElementById("btn-toggle-warmup");
+    if (toggleWarmup) {
+      toggleWarmup.addEventListener("click", () => {
+        state.showWarmup = !state.showWarmup;
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-open-guide]").forEach(btn => {
+      btn.addEventListener("click", () => openExerciseGuide(btn.dataset.openGuide, false));
+    });
+
+    document.querySelectorAll("[data-start-sec]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sec = Number(btn.dataset.startSec);
+        if (sec > 0) {
+          startTimer(sec);
+          showToast(`${t("start_timer_toast")} · ${formatMMSS(sec)}`);
+          if (state.tab === "workout") window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    const copyG = document.getElementById("btn-copy-grocery");
+    if (copyG) {
+      copyG.addEventListener("click", () => {
+        const tomorrowIdx = (todayIdx + 1) % 7;
+        const activeDayIdx = state.groceryFilter === "tomorrow" ? tomorrowIdx : todayIdx;
+        const list = GROCERIES.filter(item => {
+          if (state.groceryChecked[item.id]) return false;
+          if (state.groceryFilter === "today") return item.days.includes(todayIdx);
+          if (state.groceryFilter === "tomorrow") return item.days.includes(tomorrowIdx);
+          if (state.groceryFilter === "blinkit") return item.src === "blinkit";
+          if (state.groceryFilter === "local") return item.src === "local";
+          return true;
+        }).map(g => `• ${L(g.name)} — ${getGroceryQty(g, state.groceryFilter, activeDayIdx)}`);
+        state.customGroceries.forEach(c => {
+          if (!state.groceryChecked[c.id]) list.push(`• ${c.name}`);
+        });
+        if (!list.length) {
+          showToast(t("all_bought_toast"));
+          return;
+        }
+        const text = `ShiftFit Grocery List:\n${list.join("\n")}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(t("copied_toast"))).catch(() => {
+            if (navigator.share) navigator.share({ title: "ShiftFit Grocery List", text }).catch(() => {});
+          });
+        } else if (navigator.share) {
+          navigator.share({ title: "ShiftFit Grocery List", text }).catch(() => {});
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-batch-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.recipeBatch[btn.dataset.batchId] = btn.dataset.batchMode === "2";
+        render();
+      });
+    });
 
     document.querySelectorAll("[data-eat]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2926,6 +3725,20 @@
     if (e.target === dialog) dialog.close();
   });
 
+  const guideDialog = document.getElementById("guide-dialog");
+  function closeGuideDialog() {
+    guideDialog.close();
+    // Stop any playing embedded video immediately on close
+    document.getElementById("guide-body").innerHTML = "";
+  }
+  document.getElementById("guide-close").addEventListener("click", closeGuideDialog);
+  guideDialog.addEventListener("click", e => {
+    if (e.target === guideDialog) closeGuideDialog();
+  });
+  guideDialog.addEventListener("cancel", () => {
+    document.getElementById("guide-body").innerHTML = "";
+  });
+
   document.getElementById("import-file").addEventListener("change", e => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -2975,10 +3788,14 @@
   });
 
   // Stay synced with iPhone timezone changes, screen locks, app switching, and overnight shift rollovers
+  function isTypingInMain() {
+    const ae = document.activeElement;
+    return Boolean(ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA") && document.getElementById("app-main").contains(ae));
+  }
   function onResumeSync() {
     const changed = syncDeviceClock(true);
     syncTimerFromClock();
-    if (changed || state.tab === "today") render();
+    if ((changed || state.tab === "today") && !isTypingInMain()) render();
     else updateStaticLabels();
   }
   document.addEventListener("visibilitychange", () => {
@@ -2989,7 +3806,7 @@
   setInterval(() => {
     if (document.hidden) return;
     const changed = syncDeviceClock(true);
-    if (changed || state.tab === "today") render();
+    if ((changed || state.tab === "today") && !isTypingInMain()) render();
     else updateStaticLabels();
   }, 30000);
 
