@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ShiftFit">
+<meta name="theme-color" id="meta-theme-color" content="#F3F6F5">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<title>ShiftFit — Night-Shift Fat-Loss Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F6F5;
+    --card: #FFFFFF;
+    --card-soft: #F7FAF8;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --mute: #64748B;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --blue: #0284C7;
+    --blue-soft: #F0F9FF;
+    --danger: #DC2626;
+    --danger-soft: #FEF2F2;
+    --nav-bg: rgba(255, 255, 255, 0.90);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg: #0B1210;
+    --card: #131D1A;
+    --card-soft: #192622;
+    --ink: #F1F5F9;
+    --ink-2: #CBD5E1;
+    --mute: #94A3B8;
+    --border: #23332E;
+    --border-strong: #31463F;
+    --accent: #10B981;
+    --accent-hover: #34D399;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --blue: #38BDF8;
+    --blue-soft: rgba(56, 189, 248, 0.14);
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --nav-bg: rgba(19, 29, 26, 0.92);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans Telugu', 'Kohinoor Telugu', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    touch-action: manipulation;
+  }
+
+  body {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header & Bottom Nav */
+  .glass-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #10B981, #047857);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    margin: 1px 0 0;
+    font-size: 11.5px;
+    color: var(--mute);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .icon-btn:active { transform: scale(0.94); }
+
+  .glass-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .tab-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 2px;
+    color: var(--mute);
+    border-radius: 12px;
+    transition: color 0.15s ease, transform 0.12s ease;
+  }
+
+  .tab-btn.active { color: var(--accent); }
+  .tab-btn:active { transform: scale(0.92); }
+  .tab-label { font-size: 11px; font-weight: 600; line-height: 1.1; }
+
+  /* Main Stack */
+  .main-wrap {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-soft {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+  }
+
+  .card-soft.active-slot {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-soft);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin: 0 0 2px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .muted { color: var(--mute); }
+  .ink-2 { color: var(--ink-2); }
+  .text-xs { font-size: 12px; }
+  .text-2xs { font-size: 11px; }
+  .text-sm { font-size: 13.5px; }
+  .font-bold { font-weight: 700; }
+  .font-extrabold { font-weight: 800; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-green { background: var(--accent-soft); color: var(--accent); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); }
+
+  /* Live Shift Cue Hero */
+  .cue-card {
+    background: linear-gradient(135deg, var(--accent) 0%, #047857 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
+  }
+
+  .dark .cue-card {
+    background: linear-gradient(135deg, #065F46 0%, #064E3B 100%);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+  }
+
+  .cue-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cue-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .cue-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #FDE047;
+  }
+
+  .cue-title {
+    margin: 8px 0 3px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .cue-sub {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  .shift-bar-wrap {
+    margin-top: 12px;
+  }
+
+  .shift-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    opacity: 0.85;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .shift-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+
+  .shift-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #FDE047;
+    transition: width 0.4s ease;
+  }
+
+  /* Rings */
+  .rings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .ring-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ring-box {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-svg { transform: rotate(-90deg); }
+  .ring-progress { transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ring-val {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .ring-sub {
+    font-size: 10px;
+    color: var(--mute);
+    margin-top: 2px;
+  }
+
+  .ring-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-top: 6px;
+  }
+
+  /* Quick Hydration + Tea Controls */
+  .quick-bar {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .water-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-soft {
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .btn-soft:active { transform: scale(0.96); }
+  .btn-blue { background: var(--blue-soft); color: var(--blue); }
+  .btn-amber { background: var(--amber-soft); color: var(--amber); }
+  .btn-green { background: var(--accent-soft); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #FFFFFF; }
+  .btn-outline { border: 1px solid var(--border); background: var(--card-soft); color: var(--ink); }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); }
+
+  .tea-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .tea-btn {
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .tea-btn.active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* 7-day strip */
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .week-dot-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--mute);
+  }
+
+  .week-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--mute);
+  }
+
+  .week-dot.is-today { border-color: var(--accent); color: var(--accent); }
+  .week-dot.done { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+  /* Check Circle & Rows */
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .check-circle.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .meal-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: opacity 0.15s ease;
+  }
+
+  .meal-row.done { opacity: 0.65; }
+  .meal-row.done .meal-title { text-decoration: line-through; }
+
+  .meal-body { flex: 1; min-width: 0; }
+  .meal-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .meal-time { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .meal-macros { font-size: 11px; font-weight: 600; color: var(--mute); white-space: nowrap; }
+  .meal-title { margin: 3px 0 0; font-size: 13.5px; font-weight: 500; line-height: 1.4; }
+
+  .meal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+  }
+
+  .inline-link {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--amber);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .swap-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink-2);
+  }
+
+  .swap-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Quick Banner */
+  .banner-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .banner-btn:active { transform: scale(0.99); }
+
+  /* Horizontal Pills */
+  .pill-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .pill-scroll::-webkit-scrollbar { display: none; }
+
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .pill-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .day-type-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  /* Workout Split & Timer */
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .split-btn {
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--ink-2);
+    border-radius: 14px;
+    padding: 9px 6px;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .split-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .timer-layout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .timer-circle {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timer-readout {
+    position: absolute;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .timer-controls {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .preset-chip {
+    padding: 5px 9px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--ink);
+  }
+
+  .preset-chip.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .btn-row { display: flex; gap: 8px; }
+  .flex-1 { flex: 1; }
+
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .step-btn {
+    width: 28px;
+    height: 30px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-btn:active { background: var(--card-soft); }
+
+  .step-input {
+    width: 56px;
+    height: 30px;
+    border: none;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    background: transparent;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 4px;
+  }
+
+  .set-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .set-btn {
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink-2);
+    transition: all 0.14s ease;
+  }
+
+  .set-btn.done {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  /* Forms */
+  .log-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+  }
+
+  .field {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    font-size: 13.5px;
+    min-width: 0;
+  }
+
+  .log-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+
+  .log-item:last-child { border-bottom: none; }
+
+  .sparkline-box {
+    margin: 10px 0 4px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+  }
+
+  /* Grocery item */
+  .grocery-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  .grocery-btn:active { transform: scale(0.99); }
+  .grocery-btn.done { opacity: 0.56; }
+  .grocery-btn.done .g-name { text-decoration: line-through; }
+
+  .qty-pill {
+    padding: 4px 9px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Recipes */
+  .accordion-item {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .accordion-body {
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .recipe-steps {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  /* Floating Mini Timer Bar */
+  .mini-timer {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    z-index: 55;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mini-timer.show { display: inline-flex; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 70;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--card);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Native Settings Dialog */
+  dialog.sheet {
+    width: min(92vw, 440px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 0;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  dialog.sheet::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rule-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 390px) {
+    .split-grid { grid-template-columns: repeat(2, 1fr); }
+    .log-grid { grid-template-columns: 1fr 1fr; }
+    .log-grid button[type="submit"] { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sticky iOS-style Top Header -->
+  <header class="glass-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title" id="app-title">ShiftFit</h1>
+          <p class="brand-sub" id="app-subtitle">1,950 kcal · 9:30 AM–1:30 AM</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="lang-toggle" type="button" class="icon-btn" aria-label="Switch language">తెలుగు</button>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark mode">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="settings-toggle" type="button" class="icon-btn" aria-label="Settings and backup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="container main-wrap" aria-live="polite"></main>
+
+  <!-- Floating Mini Timer when active on another tab -->
+  <button id="mini-timer" type="button" class="mini-timer tabular" aria-label="Open running workout timer">
+    <span>⏱</span>
+    <span id="mini-timer-text">01:00</span>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Settings & Backup Dialog -->
+  <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title">
+    <div class="sheet-head">
+      <h2 id="settings-title" class="card-title">Settings &amp; Backup</h2>
+      <button type="button" id="settings-close" class="icon-btn" aria-label="Close settings">✕</button>
+    </div>
+    <div id="settings-body" class="sheet-body"></div>
+  </dialog>
+  <input type="file" id="import-file" accept="application/json" hidden>
+
+  <!-- Bottom iOS Tab Bar -->
+  <nav class="glass-bar" aria-label="Primary navigation">
+    <div class="container tab-grid">
+      <button type="button" data-tab="today" class="tab-btn active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="tab-label" data-i18n="tab_today">Today</span>
+      </button>
+      <button type="button" data-tab="meals" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span class="tab-label" data-i18n="tab_meals">Meals</span>
+      </button>
+      <button type="button" data-tab="workout" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+        <span class="tab-label" data-i18n="tab_workout">Workout</span>
+      </button>
+      <button type="button" data-tab="grocery" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="tab-label" data-i18n="tab_grocery">Grocery</span>
+      </button>
+      <button type="button" data-tab="recipes" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span class="tab-label" data-i18n="tab_recipes">Recipes</span>
+      </button>
+    </div>
+  </nav>
+
+<script>
+(function() {
+  "use strict";
+
+  // ---------------- TRANSLATIONS ----------------
+  const UI = {
+    en: {
+      subtitle: "1,950 kcal · 9:30 AM–1:30 AM",
+      tab_today: "Today", tab_meals: "Meals", tab_workout: "Workout", tab_grocery: "Grocery", tab_recipes: "Recipes",
+      calories: "Calories", protein: "Protein", water: "Water",
+      today_checklist: "Night-Shift Dashboard",
+      tap_to_log: "Tap to check off",
+      add_water: "+250 ml Water",
+      tea_am: "Morning Tea",
+      tea_pm: "4:30 PM Tea",
+      tea_note: "50 ml toned milk, zero sugar (~35 kcal/cup) · Last caffeine at 4:30 PM",
+      progress_log: "Morning Weight & Waist Log",
+      weight_ph: "Weight (kg)", waist_ph: "Waist (cm)", save_btn: "Save",
+      no_logs: "Log your morning weight (after waking at 9:30 AM) to track your weekly trend.",
+      view_recipe: "Recipe",
+      weekly_split: "Weekly Split (5:00 PM)",
+      rest_timer: "Rest & Treadmill Timer",
+      auto_rest: "Auto-rest on set tap:",
+      off: "Off",
+      start: "Start", pause: "Pause", reset: "Reset",
+      sets_done: "sets done",
+      workout_complete: "Workout complete!",
+      grocery_all: "Full Week", grocery_today: "Today", grocery_tomorrow: "Tomorrow",
+      grocery_blinkit: "Blinkit", grocery_local: "Local Shop",
+      clear_checks: "Reset Checked",
+      add_item_ph: "Add quick item (e.g. toned milk)…",
+      add_btn: "Add",
+      sunday_prep: "60-Min Sunday Batch Prep",
+      core_recipes: "7 Step-by-Step Low-Oil Recipes",
+      cooking_rules: "Fat-Loss Kitchen & Night-Shift Rules",
+      saved_toast: "Saved to device",
+      reset_toast: "Checklist cleared",
+      undo: "Undo",
+      timer_done: "Timer finished!",
+      cat_protein: "Proteins & Dairy", cat_veg: "Vegetables & Fruits", cat_pantry: "Grains, Lentils & Pantry", cat_custom: "Your Extra Items",
+      in_cart: "ready",
+      fixed_note: "Fixed daily: 4:30 PM fruit + no-sugar tea (~105 kcal + 35 kcal tea) & 6:15 PM whey or 200 g curd + 25 g chana (~130 kcal, 25 g P).",
+      meals_total: "Meals",
+      plus_teas: "+70 kcal (2 teas)",
+      up_next: "UP NEXT",
+      now_cue: "ACTIVE NOW",
+      bedtime_cue: "WIND DOWN",
+      in_time: "in",
+      shift_window: "Shift Window",
+      wake_lbl: "9:30 AM Wake",
+      sleep_lbl: "1:30 AM Sleep",
+      settings_title: "Settings & Backup",
+      shift_boundary_note: "Shift-day resets at 4:00 AM local time so checking late-night snacks before your 1:30 AM bedtime never wipes today's progress.",
+      export_btn: "Export Backup (JSON)",
+      import_btn: "Import Backup",
+      reset_today_btn: "Reset Today's Checks",
+      install_title: "Add to iPhone Home Screen",
+      install_steps: "Open this link in Safari → tap Share (square with arrow) → Add to Home Screen. Launches full-screen and works offline.",
+      sun_swap_paneer: "Paneer Tikka",
+      sun_swap_chicken: "Extra Tawa Chicken",
+      post_whey: "1 Scoop Whey",
+      post_curd: "200g Curd + 25g Chana",
+      wk_A_lbl: "Workout A", wk_A_sub: "Mon / Fri",
+      wk_B_lbl: "Workout B", wk_B_sub: "Wed",
+      wk_cardio_lbl: "Incline Walk", wk_cardio_sub: "Tue/Thu/Sat",
+      wk_rest_lbl: "Recovery", wk_rest_sub: "Sun",
+      ingredients_lbl: "Ingredients:",
+      done_lbl: "done",
+      today_tag: "Today"
+    },
+    te: {
+      subtitle: "1,950 kcal · ఉదయం 9:30–రాత్రి 1:30",
+      tab_today: "ఈరోజు", tab_meals: "భోజనం", tab_workout: "వర్కౌట్", tab_grocery: "సరుకులు", tab_recipes: "వంటలు",
+      calories: "కేలరీలు", protein: "ప్రోటీన్", water: "నీరు",
+      today_checklist: "నైట్-షిఫ్ట్ డ్యాష్‌బోర్డ్",
+      tap_to_log: "తిన్న తర్వాత టిక్ చేయండి",
+      add_water: "+250 ml నీరు",
+      tea_am: "ఉదయం టీ",
+      tea_pm: "4:30 PM టీ",
+      tea_note: "50 ml టోన్డ్ మిల్క్, షుగర్ లేకుండా (~35 kcal/కప్పు) · చివరి టీ 4:30 PM",
+      progress_log: "ఉదయం బరువు & నడుము కొలత",
+      weight_ph: "బరువు (kg)", waist_ph: "నడుము (cm)", save_btn: "సేవ్",
+      no_logs: "వారపు మార్పు చూడటానికి ఉదయం 9:30 AM కు లేచిన తర్వాత బరువు సేవ్ చేయండి.",
+      view_recipe: "రెసిపీ",
+      weekly_split: "వారపు వర్కౌట్ (5:00 PM)",
+      rest_timer: "రెస్ట్ & ట్రెడ్‌మిల్ టైమర్",
+      auto_rest: "సెట్ టిక్ చేస్తే ఆటో రెస్ట్:",
+      off: "ఆఫ్",
+      start: "ప్రారంభించు", pause: "ఆపు", reset: "రీసెట్",
+      sets_done: "సెట్స్ పూర్తి",
+      workout_complete: "వర్కౌట్ పూర్తయింది!",
+      grocery_all: "మొత్తం వారం", grocery_today: "ఈరోజు", grocery_tomorrow: "రేపు",
+      grocery_blinkit: "Blinkit", grocery_local: "లోకల్ షాప్",
+      clear_checks: "టిక్ తీసేయి",
+      add_item_ph: "కొత్త సరుకు జోడించండి (ఉదా: పాలు)…",
+      add_btn: "జోడించు",
+      sunday_prep: "ఆదివారం 60 నిమిషాల ప్రెప్",
+      core_recipes: "7 లో-ఆయిల్ వంటలు",
+      cooking_rules: "ఫ్యాట్-లాస్ వంట & నైట్-షిఫ్ట్ నియమాలు",
+      saved_toast: "ఫోన్‌లో సేవ్ అయింది",
+      reset_toast: "జాబితా రీసెట్ అయింది",
+      undo: "వెనక్కి",
+      timer_done: "టైమర్ పూర్తయింది!",
+      cat_protein: "ప్రోటీన్ & పాల ఉత్పత్తులు", cat_veg: "కూరగాయలు & పండ్లు", cat_pantry: "ధాన్యాలు, పప్పులు & మసాలాలు", cat_custom: "మీరు జోడించినవి",
+      in_cart: "సిద్ధం",
+      fixed_note: "రోజూ స్థిరం: 4:30 PM పండు + షుగర్ లేని టీ (~105 kcal + 35 kcal టీ) & 6:15 PM వే ప్రోటీన్ లేదా 200 g పెరుగు + 25 g పుట్నాలు (~130 kcal, 25 g ప్రోటీన్).",
+      meals_total: "భోజనం",
+      plus_teas: "+70 kcal (2 టీలు)",
+      up_next: "తదుపరి",
+      now_cue: "ఇప్పుడు సమయం",
+      bedtime_cue: "నిద్ర సమయం",
+      in_time: "మరో",
+      shift_window: "షిఫ్ట్ సమయం",
+      wake_lbl: "9:30 AM లేవడం",
+      sleep_lbl: "1:30 AM నిద్ర",
+      settings_title: "సెట్టింగ్స్ & బ్యాకప్",
+      shift_boundary_note: "మీ రాత్రి 1:30 AM నిద్ర వరకు డేటా పోకుండా ప్రతిరోజూ తెల్లవారుజామున 4:00 AM కు కొత్త రోజు ప్రారంభమవుతుంది.",
+      export_btn: "బ్యాకప్ డౌన్‌లోడ్ (JSON)",
+      import_btn: "బ్యాకప్ రీస్టోర్",
+      reset_today_btn: "ఈరోజు టిక్స్ రీసెట్",
+      install_title: "iPhone హోమ్ స్క్రీన్‌కు జోడించండి",
+      install_steps: "Safari లో ఈ లింక్ ఓపెన్ చేసి → Share నొక్కి → Add to Home Screen ఎంచుకోండి. ఫుల్-స్క్రీన్ మరియు ఆఫ్‌లైన్‌లో పనిచేస్తుంది.",
+      sun_swap_paneer: "పనీర్ టిక్కా",
+      sun_swap_chicken: "ఎక్స్‌ట్రా తవా చికెన్",
+      post_whey: "1 స్కూప్ వే",
+      post_curd: "200g పెరుగు + 25g పుట్నాలు",
+      wk_A_lbl: "వర్కౌట్ A", wk_A_sub: "సోమ / శుక్ర",
+      wk_B_lbl: "వర్కౌట్ B", wk_B_sub: "బుధ",
+      wk_cardio_lbl: "ఇంక్లైన్ వాక్", wk_cardio_sub: "మంగళ/గురు/శని",
+      wk_rest_lbl: "రికవరీ", wk_rest_sub: "ఆది",
+      ingredients_lbl: "కావాల్సినవి:",
+      done_lbl: "పూర్తి",
+      today_tag: "ఈరోజు"
+    }
+  };
+
+  // ---------------- MEAL DATA ----------------
+  // minutesFromWake = minutes after 00:00 (hours >= 24 wrap past midnight, e.g. 1:30 AM = 25*60+30)
+  const DAYS = [
+    {
+      id: 0, short: { en: "Sun", te: "ఆది" }, name: { en: "Sunday", te: "ఆదివారం" },
+      badge: { en: "Chicken + Paneer", te: "చికెన్ + పనీర్" }, badgeTone: "amber", workout: "rest",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "3-egg omelette + 3 egg whites + 1 phulka", te: "3 గుడ్ల ఆమ్లెట్ + 3 తెల్లసొనలు + 1 ఫుల్కా" }, kcal: 420, prot: 32, recipe: "r1" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "150 g Tawa Chicken + 1 cup toor dal + 150 g cooked rice + salad", te: "150 g తవా చికెన్ + 1 కప్పు కందిపప్పు + 150 g అన్నం + సలాడ్" }, kcal: 600, prot: 46, recipe: "r2" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, isSunSwap: true, title: { en: "120 g Paneer & Onion-Tomato Tikka + veggies + 1 phulka", te: "120 g పనీర్ & ఉల్లి-టమాటా టిక్కా + కూరగాయలు + 1 ఫుల్కా" }, altTitle: { en: "150 g Tawa Chicken + French beans/palak + 1 phulka", te: "150 g తవా చికెన్ + ఫ్రెంచ్ బీన్స్/పాలకూర + 1 ఫుల్కా" }, kcal: 520, prot: 30, altKcal: 510, altProt: 35, recipe: "r4", altRecipe: "r2" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "25 g roasted chana + jeera/herbal tea", te: "25 g పుట్నాలు + జీలకర్ర/హెర్బల్ టీ" }, kcal: 100, prot: 6 }
+      ]
+    },
+    {
+      id: 1, short: { en: "Mon", te: "సోమ" }, name: { en: "Monday", te: "సోమవారం" },
+      badge: { en: "Chicken Day", te: "చికెన్ రోజు" }, badgeTone: "amber", workout: "A",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "Egg Bhurji (3 whole + 3 whites) + 1 phulka", te: "ఎగ్ భుర్జీ (3 పూర్తి గుడ్లు + 3 తెల్లసొనలు) + 1 ఫుల్కా" }, kcal: 420, prot: 32, recipe: "r1" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "150 g Tawa Chicken + 1 cup dal + 150 g cooked rice + cucumber salad", te: "150 g తవా చికెన్ + 1 కప్పు పప్పు + 150 g అన్నం + దోసకాయ సలాడ్" }, kcal: 600, prot: 46, recipe: "r2" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, title: { en: "150 g Tawa Chicken (same batch) + sautéed French beans & carrots + 1 phulka", te: "150 g తవా చికెన్ (అదే బ్యాచ్) + ఫ్రెంచ్ బీన్స్ & క్యారెట్ వేపుడు + 1 ఫుల్కా" }, kcal: 510, prot: 34, recipe: "r2" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "3 boiled egg whites + black pepper", te: "3 ఉడికించిన గుడ్డు తెల్లసొనలు + మిరియాల పొడి" }, kcal: 60, prot: 10 }
+      ]
+    },
+    {
+      id: 2, short: { en: "Tue", te: "మంగళ" }, name: { en: "Tuesday", te: "మంగళవారం" },
+      badge: { en: "100% Veg", te: "పూర్తి శాకాహారం" }, badgeTone: "green", workout: "cardio",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "120 g Spiced Paneer Bhurji + 1 phulka + mint chutney", te: "120 g పనీర్ భుర్జీ + 1 ఫుల్కా + పుదీనా చట్నీ" }, kcal: 430, prot: 26, recipe: "r4" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "50 g (dry) Soya Chunks Masala + 1 cup toor dal + 150 g cooked rice + salad", te: "50 g (పొడి) సోయా చంక్స్ మసాలా + 1 కప్పు కందిపప్పు + 150 g అన్నం + సలాడ్" }, kcal: 600, prot: 40, recipe: "r5" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, title: { en: "2 Moong Dal Pesarattu + 150 g curd + mint chutney + sautéed palak", te: "2 పెసరట్లు + 150 g పెరుగు + పుదీనా చట్నీ + పాలకూర వేపుడు" }, kcal: 480, prot: 34, recipe: "r6" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "25 g roasted chana + spiced buttermilk", te: "25 g పుట్నాలు + మసాలా మజ్జిగ" }, kcal: 120, prot: 10 }
+      ]
+    },
+    {
+      id: 3, short: { en: "Wed", te: "బుధ" }, name: { en: "Wednesday", te: "బుధవారం" },
+      badge: { en: "Chicken + Paneer", te: "చికెన్ + పనీర్" }, badgeTone: "amber", workout: "B",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "3-egg vegetable omelette + 3 boiled whites + 1 multigrain toast", te: "3 గుడ్ల ఆమ్లెట్ + 3 ఉడికించిన తెల్లసొనలు + 1 మల్టీగ్రెయిన్ టోస్ట్" }, kcal: 420, prot: 32, recipe: "r1" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "150 g Pepper Chicken + 2 jowar/wheat rotis + salad + buttermilk", te: "150 g పెప్పర్ చికెన్ + 2 జొన్న/గోధుమ రోటీలు + సలాడ్ + మజ్జిగ" }, kcal: 590, prot: 44, recipe: "r2" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, title: { en: "120 g Paneer & Onion-Tomato Tikka + 1 bowl dal soup + 1 phulka", te: "120 g పనీర్ & ఉల్లి-టమాటా టిక్కా + 1 బౌల్ పప్పు సూప్ + 1 ఫుల్కా" }, kcal: 510, prot: 31, recipe: "r4" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "1 cup roasted makhana + 100 g curd", te: "1 కప్పు వేయించిన మఖానా + 100 g పెరుగు" }, kcal: 130, prot: 9 }
+      ]
+    },
+    {
+      id: 4, short: { en: "Thu", te: "గురు" }, name: { en: "Thursday", te: "గురువారం" },
+      badge: { en: "100% Veg", te: "పూర్తి శాకాహారం" }, badgeTone: "green", workout: "cardio",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "2 Moong Dal Pesarattu + 100 g grated paneer stuffing + chutney", te: "2 పెసరట్లు + 100 g తురిమిన పనీర్ స్టఫింగ్ + చట్నీ" }, kcal: 460, prot: 34, recipe: "r6" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "120 g Paneer Bhurji + 1 cup moong dal + 150 g cooked rice + salad", te: "120 g పనీర్ భుర్జీ + 1 కప్పు పెసరపప్పు + 150 g అన్నం + సలాడ్" }, kcal: 610, prot: 37, recipe: "r4" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, title: { en: "50 g (dry) Soya Chunks Stir-Fry with cabbage & onion + 1 phulka", te: "50 g (పొడి) సోయా చంక్స్ క్యాబేజీ-ఉల్లి వేపుడు + 1 ఫుల్కా" }, kcal: 460, prot: 31, recipe: "r5" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "25 g roasted chana + spiced buttermilk", te: "25 g పుట్నాలు + మసాలా మజ్జిగ" }, kcal: 120, prot: 10 }
+      ]
+    },
+    {
+      id: 5, short: { en: "Fri", te: "శుక్ర" }, name: { en: "Friday", te: "శుక్రవారం" },
+      badge: { en: "Fish Day", te: "చేప రోజు" }, badgeTone: "blue", workout: "A",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "Egg Bhurji (3 whole + 3 whites) + 1 phulka", te: "ఎగ్ భుర్జీ (3 పూర్తి గుడ్లు + 3 తెల్లసొనలు) + 1 ఫుల్కా" }, kcal: 420, prot: 32, recipe: "r1" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "150 g Pan-Seared Masala Fish + 1 cup dal + 150 g cooked rice + salad", te: "150 g మసాలా చేప + 1 కప్పు పప్పు + 150 g అన్నం + సలాడ్" }, kcal: 590, prot: 44, recipe: "r3" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, title: { en: "150 g Pan-Seared Masala Fish (same batch) + French beans & broccoli + 1 phulka", te: "150 g మసాలా చేప (అదే బ్యాచ్) + ఫ్రెంచ్ బీన్స్ & బ్రోకలీ వేపుడు + 1 ఫుల్కా" }, kcal: 500, prot: 34, recipe: "r3" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "3 boiled egg whites + cucumber slices", te: "3 ఉడికించిన గుడ్డు తెల్లసొనలు + దోసకాయ ముక్కలు" }, kcal: 65, prot: 10 }
+      ]
+    },
+    {
+      id: 6, short: { en: "Sat", te: "శని" }, name: { en: "Saturday", te: "శనివారం" },
+      badge: { en: "Chicken + Eggs", te: "చికెన్ + గుడ్లు" }, badgeTone: "amber", workout: "cardio",
+      meals: [
+        { id: "m1", min: 630, time: "10:30 AM", slot: { en: "Breakfast", te: "టిఫిన్" }, title: { en: "120 g Paneer Tikka + 1 cup sprouts chaat (onion, lemon, coriander)", te: "120 g పనీర్ టిక్కా + 1 కప్పు మొలకల చాట్ (ఉల్లి, నిమ్మరసం, కొత్తిమీర)" }, kcal: 440, prot: 31, recipe: "r4" },
+        { id: "m2", min: 870, time: "2:30 PM", slot: { en: "Lunch", te: "లంచ్" }, title: { en: "150 g Pepper Chicken + 1 cup dal + 2 rotis + cucumber salad", te: "150 g పెప్పర్ చికెన్ + 1 కప్పు పప్పు + 2 రోటీలు + దోసకాయ సలాడ్" }, kcal: 610, prot: 46, recipe: "r2" },
+        { id: "m3", min: 990, time: "4:30 PM", slot: { en: "Pre-Workout", te: "ప్రీ-వర్కౌట్" }, title: { en: "1 banana/apple + 4:30 PM no-sugar tea (or black coffee)", te: "1 అరటిపండు/ఆపిల్ + 4:30 PM షుగర్ లేని టీ (లేదా బ్లాక్ కాఫీ)" }, kcal: 105, prot: 1 },
+        { id: "m4", min: 1095, time: "6:15 PM", slot: { en: "Post-Workout", te: "పోస్ట్-వర్కౌట్" }, isPostWorkout: true, title: { en: "1 scoop whey in water (or 200 g curd + 25 g chana)", te: "1 స్కూప్ వే ప్రోటీన్ (లేదా 200 g పెరుగు + 25 g పుట్నాలు)" }, kcal: 130, prot: 25 },
+        { id: "m5", min: 1230, time: "8:30 PM", slot: { en: "Dinner", te: "డిన్నర్" }, title: { en: "Egg Curry (2 whole + 4 whites) + 120 g cooked rice + sautéed palak", te: "ఎగ్ కర్రీ (2 పూర్తి గుడ్లు + 4 తెల్లసొనలు) + 120 g అన్నం + పాలకూర వేపుడు" }, kcal: 490, prot: 29, recipe: "r1" },
+        { id: "m6", min: 1395, time: "11:15 PM", slot: { en: "Shift Snack", te: "నైట్ స్నాక్" }, title: { en: "1 cup roasted makhana + spiced buttermilk", te: "1 కప్పు వేయించిన మఖానా + మసాలా మజ్జిగ" }, kcal: 120, prot: 9 }
+      ]
+    }
+  ];
+
+  const WORKOUTS = {
+    A: {
+      title: { en: "Workout A — Upper Body + Core", te: "వర్కౌట్ A — అప్పర్ బాడీ + కోర్" },
+      meta: { en: "35–40 min · 60–90s rest · Bench + 30 kg Barbell", te: "35–40 నిమిషాలు · 60–90s విశ్రాంతి · బెంచ్ + 30 kg బార్‌బెల్" },
+      exercises: [
+        { id: "a1", name: { en: "Barbell Bench Press", te: "బార్‌బెల్ బెంచ్ ప్రెస్" }, sets: 4, reps: "8–10", defaultKg: "25 kg", numericKg: true },
+        { id: "a2", name: { en: "Bent-Over Barbell Rows", te: "బెంట్-ఓవర్ బార్‌బెల్ రోస్" }, sets: 4, reps: "10–12", defaultKg: "25 kg", numericKg: true },
+        { id: "a3", name: { en: "Overhead Barbell Press", te: "ఓవర్‌హెడ్ బార్‌బెల్ ప్రెస్" }, sets: 3, reps: "10", defaultKg: "20 kg", numericKg: true },
+        { id: "a4", name: { en: "Barbell Bicep Curls", te: "బార్‌బెల్ బైసెప్ కర్ల్స్" }, sets: 3, reps: "12", defaultKg: "15 kg", numericKg: true },
+        { id: "a5", name: { en: "Bench Tricep Dips", te: "బెంచ్ ట్రైసెప్ డిప్స్" }, sets: 3, reps: "12", defaultKg: "BW" },
+        { id: "a6", name: { en: "Bench Leg Raises / Knee Tucks", te: "బెంచ్ లెగ్ రైజెస్ / నీ టక్స్" }, sets: 3, reps: "12–15", defaultKg: "BW" },
+        { id: "a7", name: { en: "Treadmill Finisher (6–8% incline)", te: "ట్రెడ్‌మిల్ ఫినిషర్ (6–8% ఇంక్లైన్)" }, sets: 1, reps: "15 min", defaultKg: "4.8 km/h" }
+      ]
+    },
+    B: {
+      title: { en: "Workout B — Lower Body + Core", te: "వర్కౌట్ B — లోయర్ బాడీ + కోర్" },
+      meta: { en: "35–40 min · Add +1–2 reps or +2.5 kg weekly", te: "35–40 నిమిషాలు · ప్రతి వారం +1–2 రెప్స్ లేదా +2.5 kg పెంచండి" },
+      exercises: [
+        { id: "b1", name: { en: "Barbell Squats", te: "బార్‌బెల్ స్క్వాట్స్" }, sets: 4, reps: "10–12", defaultKg: "30 kg", numericKg: true },
+        { id: "b2", name: { en: "Barbell Romanian Deadlifts (RDLs)", te: "బార్‌బెల్ రొమేనియన్ డెడ్‌లిఫ్ట్స్" }, sets: 4, reps: "10–12", defaultKg: "30 kg", numericKg: true },
+        { id: "b3", name: { en: "Bulgarian Split Squats (on bench)", te: "బల్గేరియన్ స్ప్లిట్ స్క్వాట్స్ (బెంచ్)" }, sets: 3, reps: "10 / leg", defaultKg: "BW" },
+        { id: "b4", name: { en: "Barbell Hip Thrusts (on bench)", te: "బార్‌బెల్ హిప్ థ్రస్ట్స్ (బెంచ్)" }, sets: 3, reps: "12–15", defaultKg: "25 kg", numericKg: true },
+        { id: "b5", name: { en: "Forearm Plank", te: "ఫోర్‌ఆర్మ్ ప్లాంక్" }, sets: 3, reps: "45–60s", defaultKg: "BW" },
+        { id: "b6", name: { en: "Treadmill Finisher (6–8% incline)", te: "ట్రెడ్‌మిల్ ఫినిషర్ (6–8% ఇంక్లైన్)" }, sets: 1, reps: "15 min", defaultKg: "4.8 km/h" }
+      ]
+    },
+    cardio: {
+      title: { en: "Incline Treadmill Fat-Burn", te: "ట్రెడ్‌మిల్ ఇంక్లైన్ ఫ్యాట్-బర్న్" },
+      meta: { en: "40 min · Tue / Thu / Sat · Hands off handrails", te: "40 నిమిషాలు · మంగళ / గురు / శని · హ్యాండిల్స్ పట్టుకోకుండా నడవండి" },
+      exercises: [
+        { id: "c1", name: { en: "Flat Warm-Up Walk (0–2% incline)", te: "వార్మప్ వాక్ (0–2% ఇంక్లైన్)" }, sets: 1, reps: "5 min", defaultKg: "4.2 km/h" },
+        { id: "c2", name: { en: "Steady Incline Walk (8–12% incline)", te: "ఇంక్లైన్ వాక్ (8–12% ఇంక్లైన్)" }, sets: 1, reps: "30 min", defaultKg: "4.8–5.5" },
+        { id: "c3", name: { en: "Flat Cool-Down Walk", te: "కూల్-డౌన్ వాక్" }, sets: 1, reps: "5 min", defaultKg: "3.8 km/h" },
+        { id: "c4", name: { en: "Optional Core: Plank + Dead Bugs", te: "కోర్: ప్లాంక్ + డెడ్ బగ్స్" }, sets: 3, reps: "45s / 12", defaultKg: "BW" }
+      ]
+    },
+    rest: {
+      title: { en: "Sunday Active Recovery", te: "ఆదివారం యాక్టివ్ రికవరీ" },
+      meta: { en: "25 min easy walk + 60 min Sunday meal prep", te: "25 నిమిషాల నడక + 60 నిమిషాల ఆదివారం మీల్ ప్రెప్" },
+      exercises: [
+        { id: "r_1", name: { en: "Easy Flat Walk (Treadmill or Outdoors)", te: "సాధారణ నడక (ట్రెడ్‌మిల్ లేదా బయట)" }, sets: 1, reps: "25 min", defaultKg: "4.2 km/h" },
+        { id: "r_2", name: { en: "Hip, Hamstring & Shoulder Mobility", te: "హిప్, హామ్‌స్ట్రింగ్ & షోల్డర్ స్ట్రెచింగ్" }, sets: 1, reps: "10 min", defaultKg: "BW" }
+      ]
+    }
+  };
+
+  // Accurate per-day and weekly quantities (zero chicken+fish overlap, exact egg count = 36/wk)
+  const GROCERIES = [
+    { id: "g1", cat: "protein", src: "local", days: [0,1,3,6], name: { en: "Boneless chicken breast", te: "చికెన్ బ్రెస్ట్ (బోన్‌లెస్)" }, qty: "750–900 g", dayQty: { 0: "150–300 g", 1: "300 g (2 meals)", 3: "150 g", 6: "150 g" }, note: { en: "Local shop · No fish on chicken days", te: "లోకల్ షాప్ · చికెన్ రోజు చేప లేదు" } },
+    { id: "g2", cat: "protein", src: "local", days: [5], name: { en: "Fish fillets (rohu/basa/seer)", te: "చేప ముక్కలు (శుక్రవారం)" }, qty: "300 g", dayQty: { 5: "300 g (2 meals)" }, note: { en: "Local shop (Fri only)", te: "లోకల్ షాప్ (శుక్రవారం మాత్రమే)" } },
+    { id: "g3", cat: "protein", src: "local", days: [0,1,3,5,6], name: { en: "Eggs", te: "గుడ్లు" }, qty: "36 eggs", dayQty: { 0: "6 eggs", 1: "9 eggs", 3: "6 eggs", 5: "9 eggs", 6: "6 eggs" }, note: { en: "Local shop (6 on Sun/Wed/Sat · 9 on Mon/Fri)", te: "లోకల్ షాప్ (ఆది/బుధ/శని 6 · సోమ/శుక్ర 9)" } },
+    { id: "g4", cat: "protein", src: "blinkit", days: [0,2,3,4,6], name: { en: "Low-fat paneer (Milky Mist)", te: "లో-ఫ్యాట్ పనీర్ (Milky Mist)" }, qty: "800 g (4×200g)", dayQty: { 0: "120 g (200g pack)", 2: "120 g", 3: "120 g", 4: "220 g (2 meals)", 6: "120 g" }, note: { en: "Blinkit ₹146/200 g ✓", te: "Blinkit ₹146/200 g ✓" } },
+    { id: "g5", cat: "protein", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Plain curd (Amul Masti)", te: "పెరుగు (Amul Masti)" }, qty: "1.5 kg", todayQty: "200 g cup", note: { en: "Blinkit ₹26/200 g ✓", te: "Blinkit ₹26/200 g ✓" } },
+    { id: "g6", cat: "protein", src: "blinkit", days: [2,4], name: { en: "Soya chunks (Nutrela)", te: "సోయా చంక్స్ (Nutrela)" }, qty: "200 g pack", todayQty: "50 g dry", note: { en: "Blinkit ₹45/200 g ✓", te: "Blinkit ₹45/200 g ✓" } },
+    { id: "g7", cat: "protein", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Whey protein (optional)", te: "వే ప్రోటీన్ (ఐచ్ఛికం)" }, qty: "7 scoops", todayQty: "1 scoop", note: { en: "Or swap with 200 g curd + 25 g chana", te: "లేదా 200 g పెరుగు + 25 g పుట్నాలు" } },
+    { id: "g20", cat: "protein", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Toned / low-fat milk (for tea)", te: "టోన్డ్ పాలు (టీ కోసం)" }, qty: "700 ml", todayQty: "100 ml (2 teas)", note: { en: "50 ml/cup · zero sugar", te: "50 ml/కప్పు · షుగర్ లేకుండా" } },
+
+    { id: "g8", cat: "veg", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Red onions", te: "ఉల్లిపాయలు" }, qty: "1 kg", todayQty: "1–2 pcs", note: { en: "Blinkit ₹55/kg ✓", te: "Blinkit ₹55/kg ✓" } },
+    { id: "g9", cat: "veg", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Tomatoes", te: "టమాటాలు" }, qty: "1 kg", todayQty: "1–2 pcs", note: { en: "Blinkit ₹12–18/500 g ✓", te: "Blinkit ₹12–18/500 g ✓" } },
+    { id: "g10", cat: "veg", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Cucumbers & carrots", te: "దోసకాయలు & క్యారెట్లు" }, qty: "1 kg", todayQty: "1 each", note: { en: "Salad", te: "సలాడ్" } },
+    { id: "g11", cat: "veg", src: "blinkit", days: [0,1,2,4,5,6], name: { en: "French beans, cabbage, palak, broccoli", te: "ఫ్రెంచ్ బీన్స్, క్యాబేజీ, పాలకూర, బ్రోకలీ" }, qty: "1 kg mix", todayQty: "150 g", note: { en: "No capsicum", te: "క్యాప్సికం లేదు" } },
+    { id: "g12", cat: "veg", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Coriander, mint, green chilies, lemons", te: "కొత్తిమీర, పుదీనా, పచ్చిమిర్చి, నిమ్మకాయలు" }, qty: "1 bunch / 6 pcs", todayQty: "Garnish + 1 lemon", note: { en: "Fresh aromatics", te: "తాజావి" } },
+    { id: "g13", cat: "veg", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Bananas or apples", te: "అరటిపండ్లు లేదా ఆపిల్స్" }, qty: "7 pcs", todayQty: "1 pc", note: { en: "4:30 PM pre-workout", te: "4:30 PM ప్రీ-వర్కౌట్" } },
+
+    { id: "g14", cat: "pantry", src: "blinkit", days: [2,4,6], name: { en: "Whole green moong", te: "పచ్చ పెసలు" }, qty: "350 g", todayQty: "70 g dry", note: { en: "Pesarattu & sprouts", te: "పెసరట్టు & మొలకలు" } },
+    { id: "g15", cat: "pantry", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Toor dal & yellow moong dal", te: "కందిపప్పు & పెసరపప్పు" }, qty: "500 g", todayQty: "50 g dry", note: { en: "50 g dry = 1 cooked cup (150 g = 3 lunches)", te: "50 g పొడి = 1 వండిన కప్పు (150 g = 3 లంచ్‌లు)" } },
+    { id: "g16", cat: "pantry", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Whole wheat or jowar atta", te: "గోధుమ లేదా జొన్న పిండి" }, qty: "500 g", todayQty: "For 2 phulkas", note: { en: "Phulkas / rotis", te: "ఫుల్కా / రోటీ" } },
+    { id: "g17", cat: "pantry", src: "blinkit", days: [0,1,2,4,5,6], name: { en: "Sona masoori / basmati rice", te: "సోనా మసూరి / బాస్మతి బియ్యం" }, qty: "500 g", todayQty: "50 g dry (~150g cooked)", note: { en: "150 g cooked/lunch", te: "150 g వండిన అన్నం" } },
+    { id: "g18", cat: "pantry", src: "blinkit", days: [0,2,3,4,6], name: { en: "Roasted chana & makhana", te: "పుట్నాలు & మఖానా" }, qty: "250 g", todayQty: "25 g", note: { en: "11:15 PM shift snack", te: "11:15 PM స్నాక్" } },
+    { id: "g19", cat: "pantry", src: "blinkit", days: [0,1,2,3,4,5,6], name: { en: "Ginger-garlic paste, tea leaves, oil & spices", te: "అల్లం-వెల్లుల్లి పేస్ట్, టీ పొడి, నూనె, మసాలాలు" }, qty: "150 g + pantry", todayQty: "2–3 tsp oil", note: { en: "Pantry (+ crushed ginger/elaichi for tea)", te: "ఇంట్లోవి (+ టీకి అల్లం/యాలకులు)" } }
+  ];
+
+  const PREP_STEPS = [
+    { id: "p1", min: "15 min", title: { en: "Marinate chicken in 2 batches", te: "చికెన్ 2 రకాలుగా మ్యారినేట్ చేయండి" }, desc: { en: "Split 750–900 g into two containers: Batch 1 (curd, turmeric, chili, garam masala, ginger-garlic, lemon) and Batch 2 (cracked pepper, coriander powder, ginger-garlic, lemon).", te: "750–900 g చికెన్‌ను రెండు డబ్బాల్లో వేసి: బ్యాచ్ 1 (పెరుగు, పసుపు, కారం, గరం మసాలా, అల్లం-వెల్లుల్లి, నిమ్మరసం) మరియు బ్యాచ్ 2 (మిరియాలు, ధనియాల పొడి, అల్లం-వెల్లుల్లి, నిమ్మరసం) కలపండి." } },
+    { id: "p2", min: "20 min", title: { en: "Pressure-cook base dal & boil 12 eggs", te: "పప్పు & 12 గుడ్లు ఉడికించండి" }, desc: { en: "Cook 150 g dry toor/moong dal (3 whistles = 3 lunches, 50 g dry each). Hard-boil 12 eggs so 11:15 PM shift snacks are peel-and-eat.", te: "150 g పొడి పప్పు (3 విజిల్స్ = 3 లంచ్‌లు, ఒక్కోసారి 50 g) మరియు 12 గుడ్లు ఉడికించి ఫ్రిజ్‌లో పెడితే 11:15 PM స్నాక్స్ సిద్ధంగా ఉంటాయి." } },
+    { id: "p3", min: "15 min", title: { en: "Chop onion-tomato-chili box", te: "ఉల్లి-టమాటా-మిర్చి బాక్స్" }, desc: { en: "Finely chop 4 onions, 4 tomatoes, green chilies, and coriander into airtight containers. Cuts weekday cooking to ~10 minutes.", te: "4 ఉల్లిపాయలు, 4 టమాటాలు, పచ్చిమిర్చి, కొత్తిమీర తరిగి డబ్బాల్లో పెడితే రోజూ 10 నిమిషాల్లో వంట అయిపోతుంది." } },
+    { id: "p4", min: "10 min", title: { en: "Portion snacks & soak green moong", te: "స్నాక్స్ ప్యాకింగ్ & పెసలు నానబెట్టండి" }, desc: { en: "Portion roasted chana into 25 g zip bags. Soak 200 g green moong Monday night for Tuesday's pesarattu.", te: "పుట్నాలను 25 g ప్యాకెట్లుగా వేయండి. మంగళవారం పెసరట్టు కోసం సోమవారం రాత్రి 200 g పచ్చ పెసలు నానబెట్టండి." } }
+  ];
+
+  const RECIPES = [
+    { id: "r1", title: { en: "High-Protein Egg Bhurji", te: "హై-ప్రోటీన్ ఎగ్ భుర్జీ" }, meta: "10 min · 32 g prot · ~310 kcal",
+      ing: { en: "3 whole eggs + 3 whites, ½ cup onion, ½ cup tomato, 1 green chili, ¼ tsp turmeric, ½ tsp chili powder, ½ tsp oil, coriander, salt.", te: "3 పూర్తి గుడ్లు + 3 తెల్లసొనలు, ½ కప్పు ఉల్లిపాయ, ½ కప్పు టమాటా, 1 పచ్చిమిర్చి, ¼ స్పూన్ పసుపు, ½ స్పూన్ కారం, ½ స్పూన్ నూనె, కొత్తిమీర, ఉప్పు." },
+      steps: {
+        en: ["Heat ½ tsp oil on non-stick pan; sauté onion & green chili 2 min.", "Add tomato, turmeric, chili powder, salt; cook 2 min (add 1 tbsp water if sticking).", "Pour whisked eggs; stir gently on medium-low 2–3 min. Top with coriander."],
+        te: ["నాన్-స్టిక్ పాన్‌లో ½ స్పూన్ నూనె వేసి ఉల్లి, పచ్చిమిర్చి 2 నిమిషాలు వేయించండి.", "టమాటా, పసుపు, కారం, ఉప్పు వేసి 2 నిమిషాలు ఉడికించండి (అంటుతుంటే 1 స్పూన్ నీళ్లు వేయండి).", "గిలకొట్టిన గుడ్లు పోసి 2–3 నిమిషాలు కలుపుతూ ఉడికించి కొత్తిమీర చల్లండి."]
+      }
+    },
+    { id: "r2", title: { en: "Low-Oil Tawa / Pepper Chicken", te: "లో-ఆయిల్ తవా / పెప్పర్ చికెన్" }, meta: "14 min · 35 g prot · ~215 kcal",
+      ing: { en: "150 g raw chicken breast, 2 tbsp curd, 1 tsp ginger-garlic paste, ½ tsp chili (or 1 tsp black pepper), ¼ tsp turmeric, ½ tsp garam masala, ½ tsp oil, lemon, salt.", te: "150 g పచ్చి చికెన్ బ్రెస్ట్, 2 స్పూన్ల పెరుగు, 1 స్పూన్ అల్లం-వెల్లుల్లి, ½ స్పూన్ కారం (లేదా 1 స్పూన్ మిరియాలు), ¼ స్పూన్ పసుపు, ½ స్పూన్ గరం మసాలా, ½ స్పూన్ నూనె, నిమ్మరసం, ఉప్పు." },
+      steps: {
+        en: ["Mix chicken with curd, ginger-garlic, spices, lemon, salt; rest 20 min (or use Sunday batch).", "Brush ½ tsp oil on hot non-stick tawa; lay chicken in a single layer.", "Sear 4 min undisturbed, flip, cover 4 min on medium-low, then uncover 1 min to char."],
+        te: ["చికెన్‌కు పెరుగు, అల్లం-వెల్లుల్లి, మసాలాలు, నిమ్మరసం, ఉప్పు కలిపి 20 నిమిషాలు ఉంచండి.", "వేడి నాన్-స్టిక్ తవాపై ½ స్పూన్ నూనె రాసి చికెన్ ముక్కలను విడివిడిగా పరచండి.", "4 నిమిషాలు కాల్చి, తిప్పి మూత పెట్టి 4 నిమిషాలు ఉడికించి, 1 నిమిషం రోస్ట్ చేయండి."]
+      }
+    },
+    { id: "r3", title: { en: "Pan-Seared Masala Fish", te: "పాన్-సియర్డ్ మసాలా చేప" }, meta: "10 min · 32 g prot · ~200 kcal",
+      ing: { en: "150 g raw fish fillet, ½ tsp ginger-garlic paste, ½ tsp chili powder, ¼ tsp turmeric, ½ tsp coriander powder, 1 tsp lemon juice, ½ tsp oil, salt.", te: "150 g చేప ముక్కలు, ½ స్పూన్ అల్లం-వెల్లుల్లి, ½ స్పూన్ కారం, ¼ స్పూన్ పసుపు, ½ స్పూన్ ధనియాల పొడి, 1 స్పూన్ నిమ్మరసం, ½ స్పూన్ నూనె, ఉప్పు." },
+      steps: {
+        en: ["Pat fish dry; rub spices, ginger-garlic, salt, and lemon on both sides; rest 10 min.", "Heat ½ tsp oil on medium-hot non-stick tawa; cook 3–4 min without moving.", "Flip gently and cook 3 more min until opaque and flaky."],
+        te: ["చేపను తడి లేకుండా తుడిచి మసాలాలు, అల్లం-వెల్లుల్లి, ఉప్పు, నిమ్మరసం పట్టించి 10 నిమిషాలు ఉంచండి.", "½ స్పూన్ నూనెతో వేడి తవాపై 3–4 నిమిషాలు కదపకుండా కాల్చండి.", "నెమ్మదిగా తిప్పి మరో 3 నిమిషాలు ఉడికే వరకు కాల్చండి."]
+      }
+    },
+    { id: "r4", title: { en: "Spiced Paneer Tikka or Bhurji", te: "మసాలా పనీర్ టిక్కా లేదా భుర్జీ" }, meta: "12 min · 24 g prot · ~320 kcal",
+      ing: { en: "120 g low-fat paneer, ½ cup onion & tomato, 2 tbsp curd, ½ tsp garam masala, ½ tsp chili powder, ¼ tsp turmeric, ½ tsp oil, chaat masala, salt.", te: "120 g లో-ఫ్యాట్ పనీర్, ½ కప్పు ఉల్లి & టమాటా, 2 స్పూన్ల పెరుగు, ½ స్పూన్ గరం మసాలా, ½ స్పూన్ కారం, ¼ స్పూన్ పసుపు, ½ స్పూన్ నూనె, చాట్ మసాలా, ఉప్పు." },
+      steps: {
+        en: ["Tikka: toss paneer, onion, and tomato in curd, spices, salt; sear on hot tawa with ½ tsp oil 3 min/side.", "Bhurji: sauté onion, tomato, spices in ½ tsp oil, crumble paneer + 2 tbsp water, cook 3 min. Top with chaat masala."],
+        te: ["టిక్కా: పనీర్, ఉల్లి, టమాటాకు పెరుగు, మసాలాలు కలిపి ½ స్పూన్ నూనెతో తవాపై రెండు వైపులా 3 నిమిషాలు కాల్చండి.", "భుర్జీ: ½ స్పూన్ నూనెలో ఉల్లి, టమాటా వేయించి తురిమిన పనీర్ + 2 స్పూన్ల నీళ్లు వేసి 3 నిమిషాలు ఉడికించండి."]
+      }
+    },
+    { id: "r5", title: { en: "High-Protein Soya Chunks Masala", te: "హై-ప్రోటీన్ సోయా చంక్స్ మసాలా" }, meta: "15 min · 26 g prot · ~210 kcal",
+      ing: { en: "50 g dry soya chunks, ½ cup onion, ½ cup tomato, 1 tsp ginger-garlic, ½ tsp cumin, ½ tsp coriander, ½ tsp garam masala, ½ tsp chili, ½ tsp oil, salt.", te: "50 g పొడి సోయా చంక్స్, ½ కప్పు ఉల్లి, ½ కప్పు టమాటా, 1 స్పూన్ అల్లం-వెల్లుల్లి, ½ స్పూన్ జీలకర్ర, ½ స్పూన్ ధనియాలు, ½ స్పూన్ గరం మసాలా, ½ స్పూన్ కారం, ½ స్పూన్ నూనె, ఉప్పు." },
+      steps: {
+        en: ["Boil soya chunks in salted water 5 min, rinse cold, and squeeze out every drop of water.", "Heat ½ tsp oil, crackle cumin, sauté onion & ginger-garlic 3 min, add tomato & spices.", "Toss in soya chunks + 3 tbsp water; cover and simmer 5 min."],
+        te: ["ఉప్పు నీటిలో సోయా చంక్స్ 5 నిమిషాలు ఉడికించి, చల్లటి నీటిలో కడిగి నీరంతా గట్టిగా పిండండి.", "½ స్పూన్ నూనెలో జీలకర్ర, ఉల్లి, అల్లం-వెల్లుల్లి 3 నిమిషాలు వేయించి, టమాటా, మసాలాలు వేయండి.", "సోయా చంక్స్ + 3 స్పూన్ల నీళ్లు వేసి మూత పెట్టి 5 నిమిషాలు మగ్గించండి."]
+      }
+    },
+    { id: "r6", title: { en: "Crisp Moong Dal Pesarattu (2 dosas)", te: "క్రిస్పీ పెసరట్టు (2 దోసెలు)" }, meta: "15 min · 16 g prot · ~260 kcal",
+      ing: { en: "70 g whole green moong (soaked 6–8 hrs), 1 in ginger, 1 green chili, ½ tsp cumin, salt, ½ tsp oil, chopped onion & coriander.", te: "70 g పచ్చ పెసలు (6–8 గంటలు నానబెట్టినవి), అల్లం, 1 పచ్చిమిర్చి, ½ స్పూన్ జీలకర్ర, ఉప్పు, ½ స్పూన్ నూనె, ఉల్లి & కొత్తిమీర." },
+      steps: {
+        en: ["Grind drained moong with ginger, chili, cumin, salt, and splash of water to smooth dosa batter.", "Spread thin on hot non-stick tawa; top with chopped onion and coriander.", "Drizzle ¼ tsp oil around edges; cook 2 min till crisp, flip 30s, serve with mint chutney & curd."],
+        te: ["నానబెట్టిన పెసలు, అల్లం, మిర్చి, జీలకర్ర, ఉప్పు కొద్దిగా నీటితో దోసె పిండిలా గ్రైండ్ చేయండి.", "వేడి తవాపై పలుచగా పోసి పైన ఉల్లిపాయ, కొత్తిమీర చల్లండి.", "¼ స్పూన్ నూనె వేసి 2 నిమిషాలు క్రిస్పీగా కాల్చి పుదీనా చట్నీ, పెరుగుతో తినండి."]
+      }
+    },
+    { id: "r7", title: { en: "Everyday Tempering Dal (3 servings)", te: "లో-ఆయిల్ తాలింపు పప్పు (3 సర్వింగ్స్)" }, meta: "18 min · 10 g prot · ~155 kcal/cup",
+      ing: { en: "150 g dry toor/moong dal (50 g/serving), ¼ tsp turmeric, 1 tomato, ½ tsp mustard & cumin, 2 garlic cloves, 1 dried chili, curry leaves, 1 tsp oil total, salt.", te: "150 g పొడి కంది/పెసరపప్పు (50 g/సర్వింగ్), ¼ స్పూన్ పసుపు, 1 టమాటా, ½ స్పూన్ ఆవాలు-జీలకర్ర, 2 వెల్లుల్లి, 1 ఎండుమిర్చి, కరివేపాకు, 1 స్పూన్ నూనె, ఉప్పు." },
+      steps: {
+        en: ["Pressure-cook washed dal with 3 cups water, tomato, turmeric, salt for 3 whistles; mash lightly.", "Heat 1 tsp oil in tadka pan; crackle mustard, cumin, garlic, dried chili, curry leaves 20s.", "Pour tadka into hot dal, simmer 2 min, finish with lemon and coriander."],
+        te: ["పప్పులో 3 కప్పుల నీళ్లు, టమాటా, పసుపు, ఉప్పు వేసి 3 విజిల్స్ ఉడికించి మెదపండి.", "1 స్పూన్ నూనెలో ఆవాలు, జీలకర్ర, వెల్లుల్లి, ఎండుమిర్చి, కరివేపాకు 20 సెకన్లు వేయించండి.", "తాలింపును పప్పులో కలిపి 2 నిమిషాలు ఉడికించి నిమ్మరసం, కొత్తిమీర చల్లండి."]
+      }
+    }
+  ];
+
+  const KITCHEN_RULES = {
+    en: [
+      "Oil limit: Keep total cooking oil to 2–3 tsp/day. Measure with a spoon and splash 1 tbsp water if spices stick to the pan.",
+      "Dry vs. cooked dal: 50 g dry toor/moong dal (¼ cup) cooks up to 1 full cup (~155 kcal, 10 g protein). 150 g dry = 3 lunches.",
+      "Keep both teas, zero headache: Have morning tea + 4:30 PM tea with ~50 ml toned milk and zero sugar (~70 kcal total/day). Add crushed ginger & elaichi for flavor; stop caffeine by 4:30 PM so 1:30 AM sleep stays deep.",
+      "No chicken & fish overlap: Monday is double chicken, Friday is double fish (300 g), Tuesday & Thursday are 100% veg, and capsicum is completely excluded."
+    ],
+    te: [
+      "నూనె నియమం: రోజుకు మొత్తం 2–3 టీస్పూన్ల నూనె మాత్రమే వాడండి. మసాలా పాన్‌కు అంటుతుంటే అదనపు నూనెకు బదులు 1 స్పూన్ నీళ్లు చల్లండి.",
+      "పప్పు కొలత: 50 g పొడి కంది/పెసరపప్పు (¼ కప్పు) వండితే 1 పూర్తి కప్పు (~155 kcal, 10 g ప్రోటీన్) వస్తుంది. 150 g పొడి పప్పు = 3 లంచ్‌లు.",
+      "తలనొప్పి లేకుండా టీ: ఉదయం + 4:30 PM రెండు కప్పుల టీ తాగవచ్చు (~50 ml టోన్డ్ మిల్క్, షుగర్ లేకుండా = రోజుకు ~70 kcal). రుచి కోసం అల్లం, యాలకులు వేసుకోండి; రాత్రి 1:30 AM నిద్ర కోసం 4:30 PM తర్వాత కెఫీన్ ఆపండి.",
+      "చికెన్ & చేప వేరు రోజులు: సోమవారం రెండు పూటలా చికెన్, శుక్రవారం రెండు పూటలా చేప (300 g), మంగళ/గురు పూర్తి శాకాహారం, క్యాప్సికం పూర్తిగా తీసివేయబడింది."
+    ]
+  };
+
+  // ---------------- SHIFT-DAY LOCAL CLOCK ----------------
+  // Uses local clock (never UTC) with a 4:00 AM shift cutoff so 9:30 AM -> 1:30 AM
+  // never resets at midnight before bedtime.
+  function getShiftDateObj(offsetDays) {
+    const now = new Date();
+    const shifted = new Date(now.getTime());
+    if (shifted.getHours() < 4) {
+      shifted.setDate(shifted.getDate() - 1);
+    }
+    if (offsetDays) {
+      shifted.setDate(shifted.getDate() + offsetDays);
+    }
+    return shifted;
+  }
+
+  function formatLocalKey(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function getNowShiftMinutes() {
+    const now = new Date();
+    let mins = now.getHours() * 60 + now.getMinutes();
+    if (now.getHours() < 4) mins += 1440; // 00:00–03:59 belongs to tail of current shift day
+    return mins;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ---------------- STATE ----------------
+  const STORE_KEY = "shiftfit_nithin_v2";
+  const LEGACY_KEY = "shiftfit_nithin_v1";
+
+  let shiftDate = getShiftDateObj(0);
+  let todayIdx = shiftDate.getDay();
+  let todayKey = formatLocalKey(shiftDate);
+
+  function loadSavedRaw() {
+    try {
+      const v2 = localStorage.getItem(STORE_KEY);
+      if (v2) return JSON.parse(v2);
+      const v1 = localStorage.getItem(LEGACY_KEY);
+      if (v1) return JSON.parse(v1);
+    } catch (e) {}
+    return {};
+  }
+
+  const saved = loadSavedRaw();
+  const isSameDay = saved.dateKey === todayKey;
+
+  const state = {
+    lang: saved.lang === "te" ? "te" : "en",
+    dark: Boolean(saved.dark),
+    tab: "today",
+    selectedDay: todayIdx,
+    selectedWorkout: DAYS[todayIdx].workout,
+    groceryFilter: "today",
+    openRecipe: "r1",
+    dateKey: todayKey,
+    eaten: isSameDay && saved.eaten ? saved.eaten : {},
+    water: isSameDay && typeof saved.water === "number" ? saved.water : 0,
+    teaAm: isSameDay ? Boolean(saved.teaAm ?? (saved.teas >= 1)) : false,
+    teaPm: isSameDay ? Boolean(saved.teaPm ?? (saved.teas >= 2)) : false,
+    sunUseChicken: Boolean(saved.sunUseChicken),
+    postUseCurd: Boolean(saved.postUseCurd),
+    groceryChecked: saved.groceryChecked || {},
+    customGroceries: Array.isArray(saved.customGroceries) ? saved.customGroceries : [],
+    prepChecked: saved.prepChecked || {},
+    setsDone: isSameDay && saved.setsDone ? saved.setsDone : {},
+    weights: saved.weights || {},
+    autoRestSec: typeof saved.autoRestSec === "number" ? saved.autoRestSec : 60,
+    logs: Array.isArray(saved.logs) ? saved.logs.filter(x => x && x.date && x.weight) : [],
+    dayStatus: saved.dayStatus && typeof saved.dayStatus === "object" ? saved.dayStatus : {}
+  };
+
+  function saveState() {
+    updateTodaySummaryHistory();
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function refreshShiftDayIfRolledOver() {
+    const latestDate = getShiftDateObj(0);
+    const newKey = formatLocalKey(latestDate);
+    if (newKey !== todayKey) {
+      shiftDate = latestDate;
+      todayIdx = latestDate.getDay();
+      todayKey = newKey;
+      state.dateKey = todayKey;
+      state.eaten = {};
+      state.water = 0;
+      state.teaAm = false;
+      state.teaPm = false;
+      state.setsDone = {};
+      state.selectedDay = todayIdx;
+      state.selectedWorkout = DAYS[todayIdx].workout;
+      saveState();
+      render();
+    }
+  }
+
+  // ---------------- HELPERS ----------------
+  function t(key) { return UI[state.lang][key] || UI.en[key] || key; }
+  function L(obj) { return obj ? (obj[state.lang] || obj.en || "") : ""; }
+
+  function getMealInfo(day, m) {
+    if (m.isSunSwap && state.sunUseChicken) {
+      return {
+        title: L(m.altTitle),
+        kcal: m.altKcal,
+        prot: m.altProt,
+        recipe: m.altRecipe
+      };
+    }
+    if (m.isPostWorkout) {
+      return {
+        title: state.postUseCurd
+          ? (state.lang === "te" ? "200 g పెరుగు + 25 g పుట్నాలు (వే ప్రోటీన్ బదులు)" : "200 g plain curd + 25 g roasted chana")
+          : (state.lang === "te" ? "1 స్కూప్ వే ప్రోటీన్ (నీటిలో)" : "1 scoop whey protein in water"),
+        kcal: m.kcal,
+        prot: m.prot,
+        recipe: m.recipe
+      };
+    }
+    return { title: L(m.title), kcal: m.kcal, prot: m.prot, recipe: m.recipe };
+  }
+
+  function getDayMealTotals(day) {
+    let kcal = 0, prot = 0;
+    day.meals.forEach(m => {
+      const info = getMealInfo(day, m);
+      kcal += info.kcal;
+      prot += info.prot;
+    });
+    return { kcal, prot };
+  }
+
+  function getWorkoutProgress(wkKey) {
+    const wk = WORKOUTS[wkKey];
+    let total = 0, done = 0;
+    wk.exercises.forEach(ex => {
+      total += ex.sets;
+      for (let i = 0; i < ex.sets; i++) {
+        if (state.setsDone[ex.id + "_s" + i]) done++;
+      }
+    });
+    return { done, total };
+  }
+
+  function updateTodaySummaryHistory() {
+    const day = DAYS[todayIdx];
+    const mealCount = day.meals.filter(m => state.eaten[m.id]).length;
+    const wkProg = getWorkoutProgress(day.workout);
+    const complete = mealCount >= 5 || (mealCount >= 4 && wkProg.done >= Math.ceil(wkProg.total * 0.7));
+    if (mealCount > 0 || wkProg.done > 0 || state.water > 0) {
+      state.dayStatus[todayKey] = {
+        meals: mealCount,
+        wkDone: wkProg.total > 0 && wkProg.done >= wkProg.total,
+        complete
+      };
+    }
+  }
+
+  // ---------------- WALL-CLOCK TIMER + iOS AUDIO ----------------
+  let timerTotal = 60;
+  let timerSec = 60;
+  let timerRunning = false;
+  let timerEndAt = null;
+  let timerInterval = null;
+  let audioCtx = null;
+
+  function unlockAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function playDoneChime() {
+    try {
+      if (navigator.vibrate) navigator.vibrate([180, 90, 180, 90, 260]);
+    } catch (e) {}
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      [880, 1174.66, 1318.5].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = now + idx * 0.16;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.24);
+      });
+    } catch (e) {}
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function syncTimerFromClock() {
+    if (!timerRunning || !timerEndAt) return;
+    const rem = Math.ceil((timerEndAt - Date.now()) / 1000);
+    if (rem <= 0) {
+      timerSec = 0;
+      stopTimer();
+      playDoneChime();
+      showToast(t("timer_done"));
+    } else {
+      timerSec = rem;
+    }
+    updateTimerUI();
+  }
+
+  function startTimer(overrideSec) {
+    unlockAudio();
+    if (typeof overrideSec === "number") {
+      stopTimer();
+      timerTotal = overrideSec;
+      timerSec = overrideSec;
+    } else if (timerSec <= 0) {
+      timerSec = timerTotal;
+    }
+    timerRunning = true;
+    timerEndAt = Date.now() + timerSec * 1000;
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(syncTimerFromClock, 250);
+    updateTimerUI();
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    if (timerRunning && timerEndAt) {
+      timerSec = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+    }
+    timerRunning = false;
+    timerEndAt = null;
+    updateTimerUI();
+  }
+
+  function updateTimerUI() {
+    const txt = formatMMSS(timerSec);
+    const disp = document.getElementById("timer-display");
+    const ring = document.getElementById("timer-ring");
+    const btn = document.getElementById("btn-timer-toggle");
+    if (disp && ring && btn) {
+      disp.textContent = txt;
+      const c = 2 * Math.PI * 42;
+      const pct = timerTotal > 0 ? timerSec / timerTotal : 0;
+      ring.setAttribute("stroke-dashoffset", (c * (1 - pct)).toFixed(1));
+      btn.textContent = timerRunning ? t("pause") : t("start");
+    }
+    const mini = document.getElementById("mini-timer");
+    const miniText = document.getElementById("mini-timer-text");
+    if (mini && miniText) {
+      miniText.textContent = txt;
+      mini.classList.toggle("show", timerRunning && state.tab !== "workout");
+    }
+  }
+
+  // ---------------- TOAST ----------------
+  let toastUndoFn = null;
+  function showToast(msg, undoCallback) {
+    const el = document.getElementById("toast");
+    toastUndoFn = undoCallback || null;
+    el.innerHTML = `<span>${escapeHtml(msg)}</span>` +
+      (undoCallback ? `<button type="button" id="toast-undo-btn" style="color: #FDE047; font-weight: 800; text-decoration: underline;">${escapeHtml(t("undo"))}</button>` : "");
+    el.classList.add("show");
+    if (undoCallback) {
+      const u = document.getElementById("toast-undo-btn");
+      if (u) u.addEventListener("click", () => {
+        el.classList.remove("show");
+        if (toastUndoFn) toastUndoFn();
+      });
+    }
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), undoCallback ? 4000 : 2100);
+  }
+
+  // ---------------- LIVE SHIFT CUE ----------------
+  function getLiveCue(day) {
+    const nowMin = getNowShiftMinutes();
+    const wk = WORKOUTS[day.workout];
+    const events = [
+      ...day.meals.map(m => ({
+        id: m.id,
+        min: m.min,
+        time: m.time,
+        label: L(m.slot),
+        desc: getMealInfo(day, m).title,
+        done: Boolean(state.eaten[m.id]),
+        kind: "meal"
+      })),
+      {
+        id: "workout",
+        min: 1020, // 5:00 PM
+        time: "5:00 PM",
+        label: t("tab_workout"),
+        desc: L(wk.title),
+        done: getWorkoutProgress(day.workout).done >= getWorkoutProgress(day.workout).total,
+        kind: "workout"
+      },
+      {
+        id: "sleep",
+        min: 1530, // 1:30 AM next calendar day (25*60 + 30)
+        time: "1:30 AM",
+        label: t("sleep_lbl"),
+        desc: state.lang === "te" ? "నిద్రకు సిద్ధమవ్వండి · ఫోన్ స్క్రీన్ తగ్గించండి" : "Lights out for recovery & fat-loss hormones",
+        done: false,
+        kind: "sleep"
+      }
+    ].sort((a, b) => a.min - b.min);
+
+    // Find first uncompleted event that is either currently within window (-45m to +30m) or upcoming
+    let active = events.find(ev => !ev.done && ev.min >= nowMin - 45);
+    if (!active) active = events[events.length - 1];
+
+    const diff = active.min - nowMin;
+    let statusTag = t("up_next");
+    let timingText = active.time;
+    if (active.kind === "sleep" && diff <= 45) {
+      statusTag = t("bedtime_cue");
+    } else if (diff <= 15 && diff >= -45) {
+      statusTag = t("now_cue");
+    } else if (diff > 15) {
+      const hrs = Math.floor(diff / 60);
+      const mins = diff % 60;
+      const rel = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+      timingText = `${active.time} · ${t("in_time")} ${rel}`;
+    }
+
+    // Shift progress bar: 9:30 AM (570) -> 1:30 AM (1530) = 960 mins (16 hrs)
+    const shiftPct = Math.max(0, Math.min(100, Math.round(((nowMin - 570) / 960) * 100)));
+    return { active, statusTag, timingText, shiftPct };
+  }
+
+  // ---------------- THEME & STATIC UI ----------------
+  function applyTheme() {
+    document.documentElement.classList.toggle("dark", state.dark);
+    const meta = document.getElementById("meta-theme-color");
+    if (meta) meta.setAttribute("content", state.dark ? "#0B1210" : "#F3F6F5");
+    const icon = document.getElementById("theme-icon");
+    if (icon) {
+      icon.innerHTML = state.dark
+        ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+  }
+
+  function updateStaticLabels() {
+    document.documentElement.lang = state.lang;
+    document.getElementById("app-subtitle").textContent = t("subtitle");
+    document.getElementById("lang-toggle").textContent = state.lang === "en" ? "తెలుగు" : "English";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      const isAct = btn.dataset.tab === state.tab;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-current", isAct ? "page" : "false");
+    });
+  }
+
+  function ringSvg(pct, color, label, valText, subText) {
+    const r = 34, c = 2 * Math.PI * r;
+    const clamped = Math.max(0, Math.min(1, pct));
+    const offset = c * (1 - clamped);
+    return `
+      <div class="ring-col">
+        <div class="ring-box">
+          <svg width="82" height="82" viewBox="0 0 82 82" class="ring-svg" aria-hidden="true">
+            <circle cx="41" cy="41" r="${r}" fill="none" stroke="var(--border)" stroke-width="7"/>
+            <circle cx="41" cy="41" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" class="ring-progress"/>
+          </svg>
+          <div class="ring-center tabular">
+            <span class="ring-val">${valText}</span>
+            <span class="ring-sub">${subText}</span>
+          </div>
+        </div>
+        <span class="ring-label">${label}</span>
+      </div>`;
+  }
+
+  function badgeHtml(day) {
+    return `<span class="badge badge-${day.badgeTone}">${L(day.badge)}</span>`;
+  }
+
+  function checkIconSvg() {
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  }
+
+  function renderSparkline(logs) {
+    if (logs.length < 2) return "";
+    const pts = logs.slice(0, 14).reverse(); // oldest -> newest
+    const vals = pts.map(p => Number(p.weight));
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const span = Math.max(0.5, max - min);
+    const W = 280, H = 56, pad = 8;
+    const coords = pts.map((p, i) => {
+      const x = pad + (i / (pts.length - 1)) * (W - pad * 2);
+      const y = pad + (1 - (Number(p.weight) - min) / span) * (H - pad * 2);
+      return [x, y];
+    });
+    const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+    const delta = (vals[vals.length - 1] - vals[0]).toFixed(1);
+    const deltaStr = Number(delta) > 0 ? `+${delta} kg` : `${delta} kg`;
+    const deltaColor = Number(delta) <= 0 ? "var(--accent)" : "var(--amber)";
+    return `
+      <div class="sparkline-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span class="text-2xs muted font-bold">${pts[0].date} → ${pts[pts.length - 1].date}</span>
+          <span class="text-xs font-extrabold tabular" style="color:${deltaColor};">${deltaStr}</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Weight trend">
+          <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${coords.map(c => `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3.2" fill="var(--accent)"/>`).join("")}
+        </svg>
+      </div>`;
+  }
+
+  // ---------------- TAB RENDERERS ----------------
+  function renderToday() {
+    const day = DAYS[todayIdx];
+    const teaCount = (state.teaAm ? 1 : 0) + (state.teaPm ? 1 : 0);
+    let eatenKcal = teaCount * 35;
+    let eatenProt = 0;
+    day.meals.forEach(m => {
+      if (state.eaten[m.id]) {
+        const info = getMealInfo(day, m);
+        eatenKcal += info.kcal;
+        eatenProt += info.prot;
+      }
+    });
+    const wk = WORKOUTS[day.workout];
+    const wkProg = getWorkoutProgress(day.workout);
+    const cue = getLiveCue(day);
+    const latest = state.logs[0];
+
+    // Last 7 days adherence strip (ending today)
+    const weekCells = [];
+    for (let offset = -6; offset <= 0; offset++) {
+      const d = getShiftDateObj(offset);
+      const k = formatLocalKey(d);
+      const st = state.dayStatus[k];
+      const lbl = L(DAYS[d.getDay()].short);
+      const isTod = offset === 0;
+      const done = Boolean(st && st.complete);
+      weekCells.push(`
+        <div class="week-dot-cell">
+          <div class="week-dot ${done ? "done" : ""} ${isTod ? "is-today" : ""}">${done ? "✓" : d.getDate()}</div>
+          <span>${lbl}</span>
+        </div>`);
+    }
+
+    return `
+      <!-- Live Next-Up Night-Shift Cue -->
+      <section class="cue-card">
+        <div class="cue-top">
+          <span class="cue-pill"><span class="cue-dot"></span>${cue.statusTag}</span>
+          <span class="text-2xs font-bold tabular" style="opacity:0.92;">${cue.timingText}</span>
+        </div>
+        <h2 class="cue-title">${escapeHtml(cue.active.label)}</h2>
+        <p class="cue-sub">${escapeHtml(cue.active.desc)}</p>
+        <div class="shift-bar-wrap">
+          <div class="shift-bar-labels">
+            <span>${t("wake_lbl")}</span>
+            <span class="tabular">${cue.shiftPct}%</span>
+            <span>${t("sleep_lbl")}</span>
+          </div>
+          <div class="shift-track"><div class="shift-fill" style="width:${cue.shiftPct}%;"></div></div>
+        </div>
+      </section>
+
+      <!-- Macro & Water Rings Card -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="section-eyebrow">${L(day.name)} · ${todayKey}</p>
+            <h2 class="section-title">${t("today_checklist")}</h2>
+          </div>
+          ${badgeHtml(day)}
+        </div>
+
+        <div class="rings-grid">
+          ${ringSvg(eatenKcal / 1950, "var(--accent)", t("calories"), eatenKcal, "/ 1,950")}
+          ${ringSvg(eatenProt / 140, "var(--amber)", t("protein"), eatenProt + "g", "/ 140g")}
+          ${ringSvg(state.water / 12, "var(--blue)", t("water"), (state.water * 0.25).toFixed(2) + "L", "/ 3.0L")}
+        </div>
+
+        <div class="quick-bar">
+          <div class="water-row">
+            <button type="button" id="btn-sub-water" class="btn-soft btn-outline" style="width:42px;" aria-label="Remove 250 ml water">−</button>
+            <button type="button" id="btn-add-water" class="btn-soft btn-blue flex-1">
+              <span>💧</span><span>${t("add_water")} (${state.water}/12)</span>
+            </button>
+          </div>
+          <div class="tea-row">
+            <button type="button" id="btn-tea-am" class="tea-btn ${state.teaAm ? "active" : ""}">
+              <span>☕</span><span>${t("tea_am")} ${state.teaAm ? "✓" : ""}</span>
+            </button>
+            <button type="button" id="btn-tea-pm" class="tea-btn ${state.teaPm ? "active" : ""}">
+              <span>☕</span><span>${t("tea_pm")} ${state.teaPm ? "✓" : ""}</span>
+            </button>
+          </div>
+          <p class="text-2xs muted" style="margin:0;text-align:center;">${t("tea_note")}</p>
+        </div>
+
+        <div class="week-strip" aria-label="Last 7 days progress">
+          ${weekCells.join("")}
+        </div>
+      </section>
+
+      <!-- Today's 5:00 PM Workout Banner -->
+      <section class="card">
+        <button type="button" id="jump-today-workout" class="banner-btn">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-green">5:00 PM</span>
+              <span class="text-xs font-bold muted tabular">${wkProg.done}/${wkProg.total} ${t("sets_done")}</span>
+            </div>
+            <p class="card-title truncate" style="margin-top:6px;">${L(wk.title)}</p>
+            <p class="text-2xs muted truncate" style="margin:2px 0 0;">${L(wk.meta)}</p>
+          </div>
+          <span class="btn-soft btn-primary" style="padding:8px 12px;border-radius:999px;">→</span>
+        </button>
+      </section>
+
+      <!-- Checkable Today Meals -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">${L(day.name)} · ${t("tab_meals")}</h3>
+          <span class="text-xs muted">${t("tap_to_log")}</span>
+        </div>
+        <div class="stack">
+          ${day.meals.map(m => {
+            const done = Boolean(state.eaten[m.id]);
+            const info = getMealInfo(day, m);
+            const isCue = cue.active.id === m.id && !done;
+            return `
+              <div class="card-soft meal-row ${done ? "done" : ""} ${isCue ? "active-slot" : ""}">
+                <button type="button" data-eat="${m.id}" class="check-circle ${done ? "checked" : ""}" style="margin-top:2px;" aria-label="Toggle ${L(m.slot)}">
+                  ${done ? checkIconSvg() : ""}
+                </button>
+                <div class="meal-body">
+                  <div class="meal-meta-row">
+                    <span class="meal-time">${m.time} · ${L(m.slot)}</span>
+                    <span class="meal-macros tabular">${info.kcal} kcal · ${info.prot}g P</span>
+                  </div>
+                  <p class="meal-title">${escapeHtml(info.title)}</p>
+                  <div class="meal-actions">
+                    ${info.recipe ? `<button type="button" data-open-recipe="${info.recipe}" class="inline-link">${t("view_recipe")} →</button>` : ""}
+                    ${m.isPostWorkout ? `
+                      <button type="button" data-swap-post="whey" class="swap-chip ${!state.postUseCurd ? "active" : ""}">${t("post_whey")}</button>
+                      <button type="button" data-swap-post="curd" class="swap-chip ${state.postUseCurd ? "active" : ""}">${t("post_curd")}</button>` : ""}
+                    ${m.isSunSwap ? `
+                      <button type="button" data-swap-sun="paneer" class="swap-chip ${!state.sunUseChicken ? "active" : ""}">${t("sun_swap_paneer")}</button>
+                      <button type="button" data-swap-sun="chicken" class="swap-chip ${state.sunUseChicken ? "active" : ""}">${t("sun_swap_chicken")}</button>` : ""}
+                  </div>
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </section>
+
+      <!-- Morning Weight & Waist Tracker -->
+      <section class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">${t("progress_log")}</h3>
+        <form id="log-form" class="log-grid">
+          <input id="input-weight" class="field tabular" type="number" step="0.1" min="30" max="250" placeholder="${t("weight_ph")} (e.g. 81.0)" value="${latest ? latest.weight : ""}" required>
+          <input id="input-waist" class="field tabular" type="number" step="0.1" min="40" max="200" placeholder="${t("waist_ph")}" value="${latest && latest.waist ? latest.waist : ""}">
+          <button type="submit" class="btn-soft btn-primary">${t("save_btn")}</button>
+        </form>
+        ${renderSparkline(state.logs)}
+        <div style="margin-top:8px;">
+          ${state.logs.length ? state.logs.slice(0, 6).map(l => `
+            <div class="log-item">
+              <span class="ink-2 tabular">${escapeHtml(l.date)}</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="font-bold tabular">${l.weight} kg${l.waist ? ` · ${l.waist} cm` : ""}</span>
+                <button type="button" data-del-log="${escapeHtml(l.date)}" class="text-2xs muted" aria-label="Delete entry ${escapeHtml(l.date)}">✕</button>
+              </div>
+            </div>`).join("") : `<p class="text-xs muted" style="margin:6px 0 0;">${t("no_logs")}</p>`}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderMeals() {
+    const day = DAYS[state.selectedDay];
+    const totals = getDayMealTotals(day);
+    const dotColor = { amber: "var(--amber)", green: "var(--accent)", blue: "var(--blue)" };
+
+    return `
+      <!-- Day Selector Pills -->
+      <div class="pill-scroll" role="tablist" aria-label="Days of the week">
+        ${DAYS.map(d => `
+          <button type="button" role="tab" aria-selected="${state.selectedDay === d.id}" data-select-day="${d.id}" class="pill-btn ${state.selectedDay === d.id ? "active" : ""}">
+            <span class="day-type-dot" style="background:${state.selectedDay === d.id ? "#FFFFFF" : dotColor[d.badgeTone]};"></span>
+            <span>${L(d.short)}${d.id === todayIdx ? " •" : ""}</span>
+          </button>`).join("")}
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">${L(day.name)}${day.id === todayIdx ? ` (${t("today_tag")})` : ""}</h2>
+            <p class="text-xs muted font-bold tabular" style="margin:2px 0 0;">
+              ${t("meals_total")}: ${totals.kcal} kcal · ${totals.prot}g P · ${t("plus_teas")} = ${totals.kcal + 70} kcal
+            </p>
+          </div>
+          ${badgeHtml(day)}
+        </div>
+
+        <p class="card-soft text-xs ink-2" style="margin:0 0 12px;">${t("fixed_note")}</p>
+
+        <div class="stack">
+          ${day.meals.map(m => {
+            const info = getMealInfo(day, m);
+            return `
+              <div class="card-soft">
+                <div class="meal-meta-row">
+                  <span class="meal-time">${m.time} · ${L(m.slot)}</span>
+                  <span class="meal-macros tabular">${info.kcal} kcal · ${info.prot}g P</span>
+                </div>
+                <p class="meal-title">${escapeHtml(info.title)}</p>
+                <div class="meal-actions">
+                  ${info.recipe ? `<button type="button" data-open-recipe="${info.recipe}" class="inline-link">${t("view_recipe")} →</button>` : ""}
+                  ${m.isSunSwap ? `
+                    <button type="button" data-swap-sun="paneer" class="swap-chip ${!state.sunUseChicken ? "active" : ""}">${t("sun_swap_paneer")}</button>
+                    <button type="button" data-swap-sun="chicken" class="swap-chip ${state.sunUseChicken ? "active" : ""}">${t("sun_swap_chicken")}</button>` : ""}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderWorkout() {
+    const wk = WORKOUTS[state.selectedWorkout];
+    const prog = getWorkoutProgress(state.selectedWorkout);
+    const progPct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
+    const timerPct = timerTotal > 0 ? timerSec / timerTotal : 0;
+    const r = 42, c = 2 * Math.PI * r;
+
+    const splits = [
+      { k: "A", lbl: t("wk_A_lbl"), sub: t("wk_A_sub") },
+      { k: "B", lbl: t("wk_B_lbl"), sub: t("wk_B_sub") },
+      { k: "cardio", lbl: t("wk_cardio_lbl"), sub: t("wk_cardio_sub") },
+      { k: "rest", lbl: t("wk_rest_lbl"), sub: t("wk_rest_sub") }
+    ];
+
+    return `
+      <!-- Weekly Split Strip -->
+      <section class="card">
+        <h2 class="card-title" style="margin-bottom:10px;">${t("weekly_split")}</h2>
+        <div class="split-grid">
+          ${splits.map(x => `
+            <button type="button" data-select-wk="${x.k}" class="split-btn ${state.selectedWorkout === x.k ? "active" : ""}">
+              <div class="text-xs font-extrabold">${x.lbl}</div>
+              <div class="text-2xs" style="opacity:0.84;margin-top:2px;">${x.sub}</div>
+            </button>`).join("")}
+        </div>
+      </section>
+
+      <!-- Wall-Clock Rest & Treadmill Timer -->
+      <section class="card">
+        <div class="timer-layout">
+          <div class="timer-circle">
+            <svg width="96" height="96" viewBox="0 0 96 96" class="ring-svg" aria-hidden="true">
+              <circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--border)" stroke-width="7"/>
+              <circle id="timer-ring" cx="48" cy="48" r="${r}" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - timerPct)).toFixed(1)}" class="ring-progress"/>
+            </svg>
+            <span id="timer-display" class="timer-readout tabular">${formatMMSS(timerSec)}</span>
+          </div>
+
+          <div class="timer-controls">
+            <div class="text-xs font-bold muted">${t("rest_timer")}</div>
+            <div class="preset-row">
+              ${[
+                { s: 60, lbl: "60s" },
+                { s: 90, lbl: "90s" },
+                { s: 300, lbl: "5m" },
+                { s: 900, lbl: "15m" },
+                { s: 1800, lbl: "30m" }
+              ].map(p => `<button type="button" data-preset="${p.s}" class="preset-chip ${timerTotal === p.s ? "active" : ""}">${p.lbl}</button>`).join("")}
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-timer-toggle" class="btn-soft btn-primary flex-1">${timerRunning ? t("pause") : t("start")}</button>
+              <button type="button" id="btn-timer-reset" class="btn-soft btn-outline">${t("reset")}</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;">
+          <span class="text-xs muted font-bold">${t("auto_rest")}</span>
+          <div style="display:flex;gap:6px;">
+            ${[
+              { s: 0, lbl: t("off") },
+              { s: 60, lbl: "60s" },
+              { s: 90, lbl: "90s" }
+            ].map(o => `<button type="button" data-autorest="${o.s}" class="preset-chip ${state.autoRestSec === o.s ? "active" : ""}">${o.lbl}</button>`).join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- Exercise Logger -->
+      <section class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h3 class="section-title" style="font-size:16px;">${L(wk.title)}</h3>
+            <p class="text-xs muted" style="margin:2px 0 0;">${L(wk.meta)}</p>
+          </div>
+          <span class="badge badge-green tabular">${prog.done}/${prog.total}</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;">
+          <div class="progress-fill" style="width:${progPct}%;"></div>
+        </div>
+
+        <div class="stack">
+          ${wk.exercises.map(ex => {
+            const wt = state.weights[ex.id] !== undefined ? state.weights[ex.id] : ex.defaultKg;
+            return `
+              <div class="card-soft">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div style="min-width:0;">
+                    <p class="card-title" style="font-size:13.5px;">${L(ex.name)}</p>
+                    <p class="text-xs muted" style="margin:2px 0 0;">${ex.sets} × ${ex.reps}</p>
+                  </div>
+                  ${ex.numericKg ? `
+                    <div class="stepper">
+                      <button type="button" class="step-btn" data-step-ex="${ex.id}" data-step-delta="-2.5" aria-label="Decrease load">−</button>
+                      <input type="text" data-weight-id="${ex.id}" value="${escapeHtml(wt)}" aria-label="Weight load" class="step-input tabular">
+                      <button type="button" class="step-btn" data-step-ex="${ex.id}" data-step-delta="2.5" aria-label="Increase load">+</button>
+                    </div>` : `
+                    <input type="text" data-weight-id="${ex.id}" value="${escapeHtml(wt)}" aria-label="Load or speed" class="field tabular" style="width:86px;padding:5px 8px;text-align:center;font-size:12px;font-weight:700;">`}
+                </div>
+                <div class="set-row">
+                  ${Array.from({ length: ex.sets }, (_, i) => {
+                    const key = ex.id + "_s" + i;
+                    const done = Boolean(state.setsDone[key]);
+                    return `
+                      <button type="button" data-set-key="${key}" data-is-lift="${ex.sets > 1 ? "1" : "0"}" class="set-btn ${done ? "done" : ""}">
+                        ${done ? "✓ " : ""}S${i + 1}
+                      </button>`;
+                  }).join("")}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function getGroceryQty(item, filter, dayIdx) {
+    if (filter === "today" || filter === "tomorrow") {
+      if (item.dayQty && item.dayQty[dayIdx]) return item.dayQty[dayIdx];
+      return item.todayQty || item.qty;
+    }
+    return item.qty;
+  }
+
+  function renderGrocery() {
+    const tomorrowIdx = (todayIdx + 1) % 7;
+    const activeDayIdx = state.groceryFilter === "tomorrow" ? tomorrowIdx : todayIdx;
+
+    const filteredBase = GROCERIES.filter(item => {
+      if (state.groceryFilter === "today") return item.days.includes(todayIdx);
+      if (state.groceryFilter === "tomorrow") return item.days.includes(tomorrowIdx);
+      if (state.groceryFilter === "blinkit") return item.src === "blinkit";
+      if (state.groceryFilter === "local") return item.src === "local";
+      return true;
+    });
+
+    const allVisibleIds = [
+      ...filteredBase.map(g => g.id),
+      ...state.customGroceries.map(c => c.id)
+    ];
+    const checkedCount = allVisibleIds.filter(id => state.groceryChecked[id]).length;
+    const pct = allVisibleIds.length ? Math.round((checkedCount / allVisibleIds.length) * 100) : 0;
+
+    const cats = [
+      { id: "protein", label: t("cat_protein") },
+      { id: "veg", label: t("cat_veg") },
+      { id: "pantry", label: t("cat_pantry") }
+    ];
+
+    return `
+      <!-- Filter Bar + Progress -->
+      <section class="card">
+        <div class="pill-scroll" style="margin-bottom:12px;">
+          ${[
+            { id: "today", lbl: `${t("grocery_today")} (${L(DAYS[todayIdx].short)})` },
+            { id: "tomorrow", lbl: `${t("grocery_tomorrow")} (${L(DAYS[tomorrowIdx].short)})` },
+            { id: "all", lbl: t("grocery_all") },
+            { id: "blinkit", lbl: t("grocery_blinkit") },
+            { id: "local", lbl: t("grocery_local") }
+          ].map(f => `
+            <button type="button" data-gfilter="${f.id}" class="pill-btn ${state.groceryFilter === f.id ? "active" : ""}">${f.lbl}</button>`).join("")}
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+          <span class="text-xs font-bold tabular">${checkedCount} / ${allVisibleIds.length} ${t("in_cart")}</span>
+          <button type="button" id="btn-clear-grocery" class="text-xs font-bold" style="color:var(--amber);">${t("clear_checks")}</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%;"></div>
+        </div>
+      </section>
+
+      <!-- Quick Custom Grocery Add -->
+      <section class="card" style="padding:12px 14px;">
+        <form id="custom-grocery-form" style="display:flex;gap:8px;">
+          <input id="custom-grocery-input" class="field" type="text" placeholder="${t("add_item_ph")}" maxlength="60" required>
+          <button type="submit" class="btn-soft btn-primary">${t("add_btn")}</button>
+        </form>
+      </section>
+
+      ${state.customGroceries.length ? `
+        <section class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">${t("cat_custom")}</h3>
+          <div class="stack-sm">
+            ${state.customGroceries.map(c => {
+              const done = Boolean(state.groceryChecked[c.id]);
+              return `
+                <div class="card-soft" style="display:flex;align-items:center;gap:10px;">
+                  <button type="button" data-grocery-id="${c.id}" class="grocery-btn flex-1 ${done ? "done" : ""}">
+                    <span class="check-circle ${done ? "checked" : ""}">${done ? checkIconSvg() : ""}</span>
+                    <span class="g-name text-sm font-bold truncate">${escapeHtml(c.name)}</span>
+                  </button>
+                  <button type="button" data-del-custom="${c.id}" class="text-xs muted" aria-label="Remove item">✕</button>
+                </div>`;
+            }).join("")}
+          </div>
+        </section>` : ""}
+
+      ${cats.map(cat => {
+        const items = filteredBase.filter(g => g.cat === cat.id);
+        if (!items.length) return "";
+        return `
+          <section class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">${cat.label}</h3>
+            <div class="stack-sm">
+              ${items.map(g => {
+                const done = Boolean(state.groceryChecked[g.id]);
+                const qtyText = getGroceryQty(g, state.groceryFilter, activeDayIdx);
+                return `
+                  <button type="button" data-grocery-id="${g.id}" class="card-soft grocery-btn ${done ? "done" : ""}">
+                    <span class="check-circle ${done ? "checked" : ""}">${done ? checkIconSvg() : ""}</span>
+                    <div style="flex:1;min-width:0;">
+                      <p class="g-name text-sm font-bold truncate" style="margin:0;">${L(g.name)}</p>
+                      <p class="text-2xs muted" style="margin:2px 0 0;">${L(g.note)}</p>
+                    </div>
+                    <span class="qty-pill tabular">${escapeHtml(qtyText)}</span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </section>`;
+      }).join("")}
+    `;
+  }
+
+  function renderRecipes() {
+    const prepDone = PREP_STEPS.filter(p => state.prepChecked[p.id]).length;
+    return `
+      <!-- Sunday 60-Min Batch Prep -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="section-title" style="font-size:16px;">${t("sunday_prep")}</h2>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-green tabular">${prepDone}/${PREP_STEPS.length} ${t("done_lbl")}</span>
+            ${prepDone ? `<button type="button" id="btn-reset-prep" class="text-xs font-bold" style="color:var(--amber);">${t("reset")}</button>` : ""}
+          </div>
+        </div>
+        <div class="stack-sm">
+          ${PREP_STEPS.map(p => {
+            const done = Boolean(state.prepChecked[p.id]);
+            return `
+              <button type="button" data-prep-id="${p.id}" class="card-soft grocery-btn ${done ? "done" : ""}" style="align-items:flex-start;">
+                <span class="check-circle ${done ? "checked" : ""}" style="margin-top:2px;">${done ? checkIconSvg() : ""}</span>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span class="g-name text-sm font-bold">${L(p.title)}</span>
+                    <span class="text-2xs font-bold" style="color:var(--amber);flex-shrink:0;">${p.min}</span>
+                  </div>
+                  <p class="text-xs ink-2" style="margin:4px 0 0;line-height:1.45;">${L(p.desc)}</p>
+                </div>
+              </button>`;
+          }).join("")}
+        </div>
+      </section>
+
+      <!-- 7 Step-by-Step Low-Oil Recipes -->
+      <section class="card">
+        <h2 class="section-title" style="font-size:16px;margin-bottom:12px;">${t("core_recipes")}</h2>
+        <div class="stack-sm">
+          ${RECIPES.map((r, idx) => {
+            const open = state.openRecipe === r.id;
+            return `
+              <div class="accordion-item" id="recipe-card-${r.id}">
+                <button type="button" data-toggle-recipe="${r.id}" class="accordion-trigger" aria-expanded="${open}">
+                  <div style="min-width:0;">
+                    <p class="card-title truncate" style="font-size:13.5px;">${idx + 1}. ${L(r.title)}</p>
+                    <p class="text-2xs font-bold" style="color:var(--amber);margin:2px 0 0;">${r.meta}</p>
+                  </div>
+                  <span class="font-bold muted" style="font-size:16px;flex-shrink:0;">${open ? "−" : "+"}</span>
+                </button>
+                ${open ? `
+                  <div class="accordion-body">
+                    <p class="text-xs muted" style="margin:10px 0 0;line-height:1.5;">
+                      <strong style="color:var(--ink);">${t("ingredients_lbl")}</strong> ${L(r.ing)}
+                    </p>
+                    <ol class="recipe-steps">
+                      ${L(r.steps).map(st => `<li>${escapeHtml(st)}</li>`).join("")}
+                    </ol>
+                  </div>` : ""}
+              </div>`;
+          }).join("")}
+        </div>
+      </section>
+
+      <!-- Fat-Loss Kitchen & Night-Shift Rules -->
+      <section class="card">
+        <h2 class="section-title" style="font-size:16px;margin-bottom:10px;">${t("cooking_rules")}</h2>
+        <ul class="rule-list">
+          ${L(KITCHEN_RULES).map(rule => `<li>${escapeHtml(rule)}</li>`).join("")}
+        </ul>
+      </section>
+    `;
+  }
+
+  function renderSettingsModal() {
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    document.getElementById("settings-title").textContent = t("settings_title");
+    document.getElementById("settings-body").innerHTML = `
+      <p class="text-xs ink-2" style="margin:0;line-height:1.5;">${t("shift_boundary_note")}</p>
+      ${!isStandalone ? `
+        <div class="card-soft">
+          <p class="card-title" style="font-size:13px;margin-bottom:4px;">📱 ${t("install_title")}</p>
+          <p class="text-xs ink-2" style="margin:0;line-height:1.45;">${t("install_steps")}</p>
+        </div>` : ""}
+      <div class="stack-sm">
+        <button type="button" id="btn-export-data" class="btn-soft btn-outline">${t("export_btn")}</button>
+        <button type="button" id="btn-import-data" class="btn-soft btn-outline">${t("import_btn")}</button>
+        <button type="button" id="btn-reset-today" class="btn-soft btn-danger">${t("reset_today_btn")}</button>
+      </div>
+    `;
+
+    document.getElementById("btn-export-data").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `shiftfit-backup-${todayKey}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(t("saved_toast"));
+    });
+
+    document.getElementById("btn-import-data").addEventListener("click", () => {
+      document.getElementById("import-file").click();
+    });
+
+    document.getElementById("btn-reset-today").addEventListener("click", () => {
+      const snap = {
+        eaten: { ...state.eaten },
+        water: state.water,
+        teaAm: state.teaAm,
+        teaPm: state.teaPm,
+        setsDone: { ...state.setsDone }
+      };
+      state.eaten = {};
+      state.water = 0;
+      state.teaAm = false;
+      state.teaPm = false;
+      state.setsDone = {};
+      saveState();
+      document.getElementById("settings-dialog").close();
+      render();
+      showToast(t("reset_toast"), () => {
+        Object.assign(state, snap);
+        saveState();
+        render();
+      });
+    });
+  }
+
+  function render() {
+    applyTheme();
+    updateStaticLabels();
+    const main = document.getElementById("app-main");
+    if (state.tab === "today") main.innerHTML = renderToday();
+    else if (state.tab === "meals") main.innerHTML = renderMeals();
+    else if (state.tab === "workout") main.innerHTML = renderWorkout();
+    else if (state.tab === "grocery") main.innerHTML = renderGrocery();
+    else if (state.tab === "recipes") main.innerHTML = renderRecipes();
+    bindDynamicEvents();
+    updateTimerUI();
+  }
+
+  function openRecipeAndScroll(recipeId) {
+    state.openRecipe = recipeId;
+    state.tab = "recipes";
+    render();
+    requestAnimationFrame(() => {
+      const card = document.getElementById(`recipe-card-${recipeId}`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function bindDynamicEvents() {
+    const addWater = document.getElementById("btn-add-water");
+    if (addWater) {
+      addWater.addEventListener("click", () => {
+        state.water = Math.min(20, state.water + 1);
+        saveState();
+        render();
+      });
+    }
+    const subWater = document.getElementById("btn-sub-water");
+    if (subWater) {
+      subWater.addEventListener("click", () => {
+        if (state.water > 0) {
+          state.water -= 1;
+          saveState();
+          render();
+        }
+      });
+    }
+    const teaAm = document.getElementById("btn-tea-am");
+    if (teaAm) {
+      teaAm.addEventListener("click", () => {
+        state.teaAm = !state.teaAm;
+        saveState();
+        render();
+      });
+    }
+    const teaPm = document.getElementById("btn-tea-pm");
+    if (teaPm) {
+      teaPm.addEventListener("click", () => {
+        state.teaPm = !state.teaPm;
+        saveState();
+        render();
+      });
+    }
+    const jumpWk = document.getElementById("jump-today-workout");
+    if (jumpWk) {
+      jumpWk.addEventListener("click", () => {
+        state.selectedWorkout = DAYS[todayIdx].workout;
+        state.tab = "workout";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    document.querySelectorAll("[data-eat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.eat;
+        state.eaten[id] = !state.eaten[id];
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-swap-sun]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sunUseChicken = btn.dataset.swapSun === "chicken";
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-swap-post]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.postUseCurd = btn.dataset.swapPost === "curd";
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-open-recipe]").forEach(btn => {
+      btn.addEventListener("click", () => openRecipeAndScroll(btn.dataset.openRecipe));
+    });
+
+    const logForm = document.getElementById("log-form");
+    if (logForm) {
+      logForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const w = parseFloat(document.getElementById("input-weight").value);
+        const ws = document.getElementById("input-waist").value.trim();
+        if (!isNaN(w) && w > 0) {
+          state.logs = [{ date: todayKey, weight: Number(w.toFixed(1)), waist: ws }, ...state.logs.filter(x => x.date !== todayKey)].slice(0, 365);
+          saveState();
+          showToast(t("saved_toast"));
+          render();
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-del-log]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = btn.dataset.delLog;
+        const prev = [...state.logs];
+        state.logs = state.logs.filter(x => x.date !== d);
+        saveState();
+        render();
+        showToast(t("reset_toast"), () => {
+          state.logs = prev;
+          saveState();
+          render();
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-select-day]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedDay = Number(btn.dataset.selectDay);
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-select-wk]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedWorkout = btn.dataset.selectWk;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopTimer();
+        timerTotal = Number(btn.dataset.preset);
+        timerSec = timerTotal;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-autorest]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.autoRestSec = Number(btn.dataset.autorest);
+        saveState();
+        render();
+      });
+    });
+
+    const timerBtn = document.getElementById("btn-timer-toggle");
+    if (timerBtn) {
+      timerBtn.addEventListener("click", () => {
+        if (timerRunning) stopTimer();
+        else startTimer();
+      });
+    }
+
+    const resetBtn = document.getElementById("btn-timer-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        stopTimer();
+        timerSec = timerTotal;
+        updateTimerUI();
+      });
+    }
+
+    document.querySelectorAll("[data-set-key]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.setKey;
+        const wasDone = Boolean(state.setsDone[k]);
+        state.setsDone[k] = !wasDone;
+        saveState();
+        const prog = getWorkoutProgress(state.selectedWorkout);
+        if (!wasDone && prog.done >= prog.total) {
+          showToast(t("workout_complete"));
+        } else if (!wasDone && btn.dataset.isLift === "1" && state.autoRestSec > 0) {
+          startTimer(state.autoRestSec);
+        }
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-weight-id]").forEach(inp => {
+      inp.addEventListener("change", () => {
+        state.weights[inp.dataset.weightId] = inp.value.trim();
+        saveState();
+      });
+    });
+
+    document.querySelectorAll("[data-step-ex]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.stepEx;
+        const delta = parseFloat(btn.dataset.stepDelta);
+        const inp = document.querySelector(`[data-weight-id="${id}"]`);
+        const curNum = parseFloat((inp ? inp.value : state.weights[id] || "20").replace(/[^\d.]/g, "")) || 0;
+        const nextNum = Math.max(0, Math.round((curNum + delta) * 10) / 10);
+        const val = `${nextNum} kg`;
+        state.weights[id] = val;
+        if (inp) inp.value = val;
+        saveState();
+      });
+    });
+
+    document.querySelectorAll("[data-gfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.groceryFilter = btn.dataset.gfilter;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-grocery-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.groceryId;
+        state.groceryChecked[id] = !state.groceryChecked[id];
+        saveState();
+        render();
+      });
+    });
+
+    const clearG = document.getElementById("btn-clear-grocery");
+    if (clearG) {
+      clearG.addEventListener("click", () => {
+        const prev = { ...state.groceryChecked };
+        state.groceryChecked = {};
+        saveState();
+        render();
+        showToast(t("reset_toast"), () => {
+          state.groceryChecked = prev;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    const customForm = document.getElementById("custom-grocery-form");
+    if (customForm) {
+      customForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("custom-grocery-input");
+        const name = inp.value.trim();
+        if (!name) return;
+        state.customGroceries.unshift({ id: "cg_" + Date.now(), name });
+        saveState();
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-del-custom]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.delCustom;
+        state.customGroceries = state.customGroceries.filter(c => c.id !== id);
+        delete state.groceryChecked[id];
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-prep-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.prepId;
+        state.prepChecked[id] = !state.prepChecked[id];
+        saveState();
+        render();
+      });
+    });
+
+    const resetPrep = document.getElementById("btn-reset-prep");
+    if (resetPrep) {
+      resetPrep.addEventListener("click", () => {
+        const prev = { ...state.prepChecked };
+        state.prepChecked = {};
+        saveState();
+        render();
+        showToast(t("reset_toast"), () => {
+          state.prepChecked = prev;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-toggle-recipe]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.toggleRecipe;
+        state.openRecipe = state.openRecipe === id ? null : id;
+        render();
+      });
+    });
+  }
+
+  // ---------------- GLOBAL LISTENERS ----------------
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    state.lang = state.lang === "en" ? "te" : "en";
+    saveState();
+    render();
+  });
+
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    state.dark = !state.dark;
+    saveState();
+    applyTheme();
+  });
+
+  const dialog = document.getElementById("settings-dialog");
+  document.getElementById("settings-toggle").addEventListener("click", () => {
+    renderSettingsModal();
+    dialog.showModal();
+  });
+  document.getElementById("settings-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  document.getElementById("import-file").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (parsed && typeof parsed === "object") {
+          ["lang", "dark", "sunUseChicken", "postUseCurd", "groceryChecked", "customGroceries", "prepChecked", "weights", "autoRestSec", "logs", "dayStatus"].forEach(k => {
+            if (parsed[k] !== undefined) state[k] = parsed[k];
+          });
+          if (parsed.dateKey === todayKey) {
+            if (parsed.eaten) state.eaten = parsed.eaten;
+            if (typeof parsed.water === "number") state.water = parsed.water;
+            if (parsed.teaAm !== undefined) state.teaAm = Boolean(parsed.teaAm);
+            if (parsed.teaPm !== undefined) state.teaPm = Boolean(parsed.teaPm);
+            if (parsed.setsDone) state.setsDone = parsed.setsDone;
+          }
+          saveState();
+          dialog.close();
+          render();
+          showToast(t("saved_toast"));
+        }
+      } catch (err) {
+        showToast("Invalid backup file");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("mini-timer").addEventListener("click", () => {
+    state.tab = "workout";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.tab = btn.dataset.tab;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Stay accurate across screen locks, app switching, and overnight shift rollovers
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      refreshShiftDayIfRolledOver();
+      syncTimerFromClock();
+      if (state.tab === "today") render();
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    refreshShiftDayIfRolledOver();
+    syncTimerFromClock();
+  });
+  setInterval(() => {
+    refreshShiftDayIfRolledOver();
+    if (state.tab === "today" && !document.hidden) render();
+  }, 60000);
+
+  // Register offline Service Worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
