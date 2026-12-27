@@ -1160,7 +1160,12 @@
       wake_lbl: "9:30 AM Wake",
       sleep_lbl: "1:30 AM Sleep",
       settings_title: "Settings & Backup",
-      shift_boundary_note: "Shift-day resets at 4:00 AM local time so checking late-night snacks before your 1:30 AM bedtime never wipes today's progress.",
+      tz_synced_lbl: "Synced to iPhone Timezone",
+      day_reset_lbl: "New Day Resets At",
+      reset_2am: "2:00 AM (After 1:30 AM sleep)",
+      reset_midnight: "12:00 AM (Midnight)",
+      tz_updated_toast: "Timezone synced:",
+      shift_boundary_note: "Automatically follows your iPhone's system clock and timezone (including travel & DST). Your daily check-ins are stored per date so switching timezones never loses progress.",
       export_btn: "Export Backup (JSON)",
       import_btn: "Import Backup",
       reset_today_btn: "Reset Today's Checks",
@@ -1224,7 +1229,12 @@
       wake_lbl: "9:30 AM లేవడం",
       sleep_lbl: "1:30 AM నిద్ర",
       settings_title: "సెట్టింగ్స్ & బ్యాకప్",
-      shift_boundary_note: "మీ రాత్రి 1:30 AM నిద్ర వరకు డేటా పోకుండా ప్రతిరోజూ తెల్లవారుజామున 4:00 AM కు కొత్త రోజు ప్రారంభమవుతుంది.",
+      tz_synced_lbl: "iPhone టైమ్‌జోన్‌కు సింక్ అయింది",
+      day_reset_lbl: "కొత్త రోజు రీసెట్ సమయం",
+      reset_2am: "2:00 AM (1:30 AM నిద్ర తర్వాత)",
+      reset_midnight: "12:00 AM (అర్ధరాత్రి)",
+      tz_updated_toast: "టైమ్‌జోన్ సింక్ అయింది:",
+      shift_boundary_note: "మీ iPhone సమయం మరియు టైమ్‌జోన్‌ను ఆటోమేటిక్‌గా అనుసరిస్తుంది. ప్రతి రోజు డేటా తేదీ వారీగా సేవ్ అవుతుంది కాబట్టి టైమ్‌జోన్ మారినా డేటా పోదు.",
       export_btn: "బ్యాకప్ డౌన్‌లోడ్ (JSON)",
       import_btn: "బ్యాకప్ రీస్టోర్",
       reset_today_btn: "ఈరోజు టిక్స్ రీసెట్",
@@ -1479,13 +1489,48 @@
     ]
   };
 
-  // ---------------- SHIFT-DAY LOCAL CLOCK ----------------
-  // Uses local clock (never UTC) with a 4:00 AM shift cutoff so 9:30 AM -> 1:30 AM
-  // never resets at midnight before bedtime.
-  function getShiftDateObj(offsetDays) {
+  // ---------------- IPHONE TIMEZONE & SHIFT-DAY CLOCK ----------------
+  // Always reads the live iPhone / browser system timezone (never UTC, never hardcoded).
+  function getDeviceTzInfo() {
+    const now = new Date();
+    let tz = "Local";
+    let shortTz = "";
+    let clockText = "";
+    try {
+      const opts = Intl.DateTimeFormat().resolvedOptions();
+      if (opts && opts.timeZone) tz = opts.timeZone;
+      const parts = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short"
+      }).formatToParts(now);
+      const tzPart = parts.find(p => p.type === "timeZoneName");
+      shortTz = tzPart ? tzPart.value : "";
+      clockText = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric",
+        minute: "2-digit"
+      }).format(now);
+    } catch (e) {
+      const h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, "0");
+      clockText = `${h}:${m}`;
+    }
+    const offset = now.getTimezoneOffset();
+    const label = shortTz ? `${clockText} ${shortTz}` : clockText;
+    return { tz, shortTz, clockText, label, offset, key: `${tz}|${offset}` };
+  }
+
+  function getCutoffHour() {
+    return typeof state !== "undefined" && typeof state.shiftCutoffHour === "number"
+      ? state.shiftCutoffHour
+      : 2;
+  }
+
+  function getShiftDateObj(offsetDays, cutoffOverride) {
+    const cutoff = typeof cutoffOverride === "number" ? cutoffOverride : getCutoffHour();
     const now = new Date();
     const shifted = new Date(now.getTime());
-    if (shifted.getHours() < 4) {
+    if (cutoff > 0 && shifted.getHours() < cutoff) {
       shifted.setDate(shifted.getDate() - 1);
     }
     if (offsetDays) {
@@ -1502,9 +1547,10 @@
   }
 
   function getNowShiftMinutes() {
+    const cutoff = getCutoffHour();
     const now = new Date();
     let mins = now.getHours() * 60 + now.getMinutes();
-    if (now.getHours() < 4) mins += 1440; // 00:00–03:59 belongs to tail of current shift day
+    if (cutoff > 0 && now.getHours() < cutoff) mins += 1440;
     return mins;
   }
 
@@ -1520,10 +1566,6 @@
   const STORE_KEY = "shiftfit_nithin_v2";
   const LEGACY_KEY = "shiftfit_nithin_v1";
 
-  let shiftDate = getShiftDateObj(0);
-  let todayIdx = shiftDate.getDay();
-  let todayKey = formatLocalKey(shiftDate);
-
   function loadSavedRaw() {
     try {
       const v2 = localStorage.getItem(STORE_KEY);
@@ -1535,7 +1577,24 @@
   }
 
   const saved = loadSavedRaw();
-  const isSameDay = saved.dateKey === todayKey;
+  const initialCutoff = saved.shiftCutoffHour === 0 ? 0 : 2;
+  let tzInfo = getDeviceTzInfo();
+  let shiftDate = getShiftDateObj(0, initialCutoff);
+  let todayIdx = shiftDate.getDay();
+  let todayKey = formatLocalKey(shiftDate);
+
+  const initialDaily = saved.dailyData && typeof saved.dailyData === "object" ? { ...saved.dailyData } : {};
+  // Preserve prior day's check-ins if migrating from flat fields
+  if (saved.dateKey && !initialDaily[saved.dateKey] && (saved.eaten || saved.water || saved.teaAm || saved.teaPm || saved.setsDone)) {
+    initialDaily[saved.dateKey] = {
+      eaten: saved.eaten || {},
+      water: typeof saved.water === "number" ? saved.water : 0,
+      teaAm: Boolean(saved.teaAm ?? (saved.teas >= 1)),
+      teaPm: Boolean(saved.teaPm ?? (saved.teas >= 2)),
+      setsDone: saved.setsDone || {}
+    };
+  }
+  const todaySnap = initialDaily[todayKey] || {};
 
   const state = {
     lang: saved.lang === "te" ? "te" : "en",
@@ -1545,48 +1604,81 @@
     selectedWorkout: DAYS[todayIdx].workout,
     groceryFilter: "today",
     openRecipe: "r1",
+    shiftCutoffHour: initialCutoff,
     dateKey: todayKey,
-    eaten: isSameDay && saved.eaten ? saved.eaten : {},
-    water: isSameDay && typeof saved.water === "number" ? saved.water : 0,
-    teaAm: isSameDay ? Boolean(saved.teaAm ?? (saved.teas >= 1)) : false,
-    teaPm: isSameDay ? Boolean(saved.teaPm ?? (saved.teas >= 2)) : false,
+    eaten: todaySnap.eaten ? { ...todaySnap.eaten } : {},
+    water: typeof todaySnap.water === "number" ? todaySnap.water : 0,
+    teaAm: Boolean(todaySnap.teaAm),
+    teaPm: Boolean(todaySnap.teaPm),
     sunUseChicken: Boolean(saved.sunUseChicken),
     postUseCurd: Boolean(saved.postUseCurd),
     groceryChecked: saved.groceryChecked || {},
     customGroceries: Array.isArray(saved.customGroceries) ? saved.customGroceries : [],
     prepChecked: saved.prepChecked || {},
-    setsDone: isSameDay && saved.setsDone ? saved.setsDone : {},
+    setsDone: todaySnap.setsDone ? { ...todaySnap.setsDone } : {},
     weights: saved.weights || {},
     autoRestSec: typeof saved.autoRestSec === "number" ? saved.autoRestSec : 60,
     logs: Array.isArray(saved.logs) ? saved.logs.filter(x => x && x.date && x.weight) : [],
-    dayStatus: saved.dayStatus && typeof saved.dayStatus === "object" ? saved.dayStatus : {}
+    dayStatus: saved.dayStatus && typeof saved.dayStatus === "object" ? saved.dayStatus : {},
+    dailyData: initialDaily
   };
 
+  function persistCurrentDaySnapshot() {
+    state.dailyData[todayKey] = {
+      eaten: { ...state.eaten },
+      water: state.water,
+      teaAm: state.teaAm,
+      teaPm: state.teaPm,
+      setsDone: { ...state.setsDone }
+    };
+    const keys = Object.keys(state.dailyData).sort();
+    if (keys.length > 30) {
+      keys.slice(0, keys.length - 30).forEach(k => delete state.dailyData[k]);
+    }
+  }
+
+  function loadDaySnapshot(key) {
+    const snap = state.dailyData[key] || {};
+    state.eaten = snap.eaten ? { ...snap.eaten } : {};
+    state.water = typeof snap.water === "number" ? snap.water : 0;
+    state.teaAm = Boolean(snap.teaAm);
+    state.teaPm = Boolean(snap.teaPm);
+    state.setsDone = snap.setsDone ? { ...snap.setsDone } : {};
+  }
+
   function saveState() {
+    persistCurrentDaySnapshot();
     updateTodaySummaryHistory();
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
     } catch (e) {}
   }
 
-  function refreshShiftDayIfRolledOver() {
+  function syncDeviceClock(forceNotifyTz) {
+    const nextTz = getDeviceTzInfo();
+    const tzChanged = nextTz.key !== tzInfo.key;
+    tzInfo = nextTz;
+
     const latestDate = getShiftDateObj(0);
     const newKey = formatLocalKey(latestDate);
-    if (newKey !== todayKey) {
+    const dayChanged = newKey !== todayKey;
+
+    if (dayChanged) {
+      persistCurrentDaySnapshot();
       shiftDate = latestDate;
       todayIdx = latestDate.getDay();
       todayKey = newKey;
       state.dateKey = todayKey;
-      state.eaten = {};
-      state.water = 0;
-      state.teaAm = false;
-      state.teaPm = false;
-      state.setsDone = {};
+      loadDaySnapshot(todayKey);
       state.selectedDay = todayIdx;
       state.selectedWorkout = DAYS[todayIdx].workout;
       saveState();
-      render();
     }
+
+    if (tzChanged && forceNotifyTz) {
+      showToast(`${t("tz_updated_toast")} ${tzInfo.shortTz || tzInfo.tz}`);
+    }
+    return tzChanged || dayChanged;
   }
 
   // ---------------- HELPERS ----------------
@@ -1851,8 +1943,9 @@
   }
 
   function updateStaticLabels() {
+    tzInfo = getDeviceTzInfo();
     document.documentElement.lang = state.lang;
-    document.getElementById("app-subtitle").textContent = t("subtitle");
+    document.getElementById("app-subtitle").textContent = `${t("subtitle")} · ${tzInfo.label}`;
     document.getElementById("lang-toggle").textContent = state.lang === "en" ? "తెలుగు" : "English";
     document.querySelectorAll("[data-i18n]").forEach(el => {
       el.textContent = t(el.dataset.i18n);
@@ -1968,7 +2061,7 @@
         <div class="shift-bar-wrap">
           <div class="shift-bar-labels">
             <span>${t("wake_lbl")}</span>
-            <span class="tabular">${cue.shiftPct}%</span>
+            <span class="tabular">${escapeHtml(tzInfo.label)} · ${cue.shiftPct}%</span>
             <span>${t("sleep_lbl")}</span>
           </div>
           <div class="shift-track"><div class="shift-fill" style="width:${cue.shiftPct}%;"></div></div>
@@ -2433,10 +2526,22 @@
   }
 
   function renderSettingsModal() {
+    tzInfo = getDeviceTzInfo();
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     document.getElementById("settings-title").textContent = t("settings_title");
     document.getElementById("settings-body").innerHTML = `
-      <p class="text-xs ink-2" style="margin:0;line-height:1.5;">${t("shift_boundary_note")}</p>
+      <div class="card-soft">
+        <p class="card-title" style="font-size:13px;margin-bottom:4px;">🕒 ${t("tz_synced_lbl")}</p>
+        <p class="text-xs font-bold tabular" style="margin:0;color:var(--accent);">${escapeHtml(tzInfo.label)} · ${escapeHtml(tzInfo.tz)}</p>
+        <p class="text-2xs ink-2" style="margin:6px 0 0;line-height:1.45;">${t("shift_boundary_note")}</p>
+      </div>
+      <div class="card-soft">
+        <p class="card-title" style="font-size:13px;margin-bottom:8px;">${t("day_reset_lbl")}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" data-cutoff="2" class="preset-chip flex-1 ${state.shiftCutoffHour === 2 ? "active" : ""}" style="padding:8px 10px;">${t("reset_2am")}</button>
+          <button type="button" data-cutoff="0" class="preset-chip flex-1 ${state.shiftCutoffHour === 0 ? "active" : ""}" style="padding:8px 10px;">${t("reset_midnight")}</button>
+        </div>
+      </div>
       ${!isStandalone ? `
         <div class="card-soft">
           <p class="card-title" style="font-size:13px;margin-bottom:4px;">📱 ${t("install_title")}</p>
@@ -2448,6 +2553,17 @@
         <button type="button" id="btn-reset-today" class="btn-soft btn-danger">${t("reset_today_btn")}</button>
       </div>
     `;
+
+    document.querySelectorAll("[data-cutoff]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.shiftCutoffHour = Number(btn.dataset.cutoff);
+        syncDeviceClock(false);
+        saveState();
+        renderSettingsModal();
+        render();
+        showToast(t("saved_toast"));
+      });
+    });
 
     document.getElementById("btn-export-data").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -2818,10 +2934,13 @@
       try {
         const parsed = JSON.parse(String(reader.result));
         if (parsed && typeof parsed === "object") {
-          ["lang", "dark", "sunUseChicken", "postUseCurd", "groceryChecked", "customGroceries", "prepChecked", "weights", "autoRestSec", "logs", "dayStatus"].forEach(k => {
+          ["lang", "dark", "shiftCutoffHour", "sunUseChicken", "postUseCurd", "groceryChecked", "customGroceries", "prepChecked", "weights", "autoRestSec", "logs", "dayStatus", "dailyData"].forEach(k => {
             if (parsed[k] !== undefined) state[k] = parsed[k];
           });
-          if (parsed.dateKey === todayKey) {
+          syncDeviceClock(false);
+          if (parsed.dailyData && parsed.dailyData[todayKey]) {
+            loadDaySnapshot(todayKey);
+          } else if (parsed.dateKey === todayKey) {
             if (parsed.eaten) state.eaten = parsed.eaten;
             if (typeof parsed.water === "number") state.water = parsed.water;
             if (parsed.teaAm !== undefined) state.teaAm = Boolean(parsed.teaAm);
@@ -2855,22 +2974,24 @@
     });
   });
 
-  // Stay accurate across screen locks, app switching, and overnight shift rollovers
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
-      refreshShiftDayIfRolledOver();
-      syncTimerFromClock();
-      if (state.tab === "today") render();
-    }
-  });
-  window.addEventListener("pageshow", () => {
-    refreshShiftDayIfRolledOver();
+  // Stay synced with iPhone timezone changes, screen locks, app switching, and overnight shift rollovers
+  function onResumeSync() {
+    const changed = syncDeviceClock(true);
     syncTimerFromClock();
+    if (changed || state.tab === "today") render();
+    else updateStaticLabels();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) onResumeSync();
   });
+  window.addEventListener("pageshow", onResumeSync);
+  window.addEventListener("focus", onResumeSync);
   setInterval(() => {
-    refreshShiftDayIfRolledOver();
-    if (state.tab === "today" && !document.hidden) render();
-  }, 60000);
+    if (document.hidden) return;
+    const changed = syncDeviceClock(true);
+    if (changed || state.tab === "today") render();
+    else updateStaticLabels();
+  }, 30000);
 
   // Register offline Service Worker
   if ("serviceWorker" in navigator) {

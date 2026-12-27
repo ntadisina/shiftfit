@@ -1,4 +1,4 @@
-const CACHE_NAME = "shiftfit-v2";
+const CACHE_NAME = "shiftfit-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
